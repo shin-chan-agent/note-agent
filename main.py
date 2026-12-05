@@ -31,6 +31,7 @@ from utils.knowledge_manager import (
     needs_update,
     needs_retry,
     get_background_update_service,
+    get_oldest_update_services,
     is_knowledge_too_old,
 )
 
