@@ -434,6 +434,69 @@ def get_background_update_service(
     return candidates[0][1]
 
 
+def get_oldest_update_services(
+    service_ids,
+    limit=2,
+):
+    """
+    更新が必要なサービスを更新日時の古い順に取得する。
+
+    更新日時がない、または不正なサービスを最優先する。
+    最大取得件数はlimitで指定する。
+    """
+
+    data = load_knowledge()
+
+    candidates = []
+
+    for service_id in service_ids:
+
+        service = data["services"].get(
+            service_id
+        )
+
+        if not isinstance(service, dict):
+            candidates.append(
+                (None, service_id)
+            )
+            continue
+
+        # 更新失敗または更新期限到達を確認
+        if not (
+            service.get("update_failed", False)
+            or needs_update(service_id)
+            or needs_retry(service_id)
+        ):
+            continue
+
+        updated_at = service.get(
+            "updated_at"
+        )
+
+        updated_time = parse_datetime(
+            updated_at
+        )
+
+        candidates.append(
+            (updated_time, service_id)
+        )
+
+    # 更新日時なし・不正な日付を最優先
+    candidates.sort(
+        key=lambda x: (
+            x[0] is not None,
+            x[0] or datetime.min.replace(
+                tzinfo=timezone.utc
+            ),
+        )
+    )
+
+    return [
+        service_id
+        for _, service_id in candidates[:limit]
+    ]
+
+
 def mark_update_failed(service_id):
     """
     最新情報取得失敗を記録する。
