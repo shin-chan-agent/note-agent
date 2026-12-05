@@ -381,10 +381,10 @@ def get_background_update_service(
 ):
     """
     テーマ更新対象を除き、
-    最も長期間更新されていないサービスを
-    1件返す。
+    更新日時が最も古いサービスを1件返す。
 
     一度も取得していないサービスを最優先する。
+    更新失敗したサービスも再取得対象とする。
     """
 
     data = load_knowledge()
@@ -398,24 +398,26 @@ def get_background_update_service(
         if service_id in exclude_services:
             continue
 
-        if not needs_update(service_id):
+        if not isinstance(service, dict):
+            candidates.append(
+                (None, service_id)
+            )
+            continue
+
+        if not (
+            service.get("update_failed", False)
+            or needs_update(service_id)
+            or needs_retry(service_id)
+        ):
             continue
 
         updated_at = service.get(
             "updated_at"
         )
 
-        if not updated_at:
-
-            return service_id
-
         updated_time = parse_datetime(
             updated_at
         )
-
-        if updated_time is None:
-
-            return service_id
 
         candidates.append(
             (
@@ -428,7 +430,12 @@ def get_background_update_service(
         return None
 
     candidates.sort(
-        key=lambda x: x[0]
+        key=lambda x: (
+            x[0] is not None,
+            x[0] or datetime.min.replace(
+                tzinfo=timezone.utc
+            ),
+        )
     )
 
     return candidates[0][1]
