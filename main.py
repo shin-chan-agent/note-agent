@@ -183,12 +183,10 @@ def generate_and_send():
     # AI知識DBの更新対象を決定
     # ========================================
 
-    target_update_services = [
-        service_id
-        for service_id in services
-        if needs_update(service_id)
-        or needs_retry(service_id)
-    ]
+    target_update_services = get_oldest_update_services(
+        services,
+        limit=2,
+    )
 
     # バックグラウンド更新対象を1件決定
     background_service = get_background_update_service(
