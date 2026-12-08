@@ -8,9 +8,9 @@ on:
   # 手動
   workflow_dispatch:
 
-  # スケジュール（日本時間 日・火・木 1:21）
+  # スケジュール（日本時間 毎日 1:21）
   schedule:
-    - cron: '21 16 * * 6,1,3'
+    - cron: '21 16 * * *'
 
 permissions:
   contents: write
