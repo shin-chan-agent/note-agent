@@ -1,4 +1,4 @@
-import os
+tt5import os
 import markdown
 
 from datetime import datetime
@@ -145,6 +145,7 @@ def generate_and_send():
 
         return
 
+
     # ========================================
     # 現在日付を日本時間で取得
     # ========================================
@@ -152,6 +153,7 @@ def generate_and_send():
     current_date = datetime.now(
         ZoneInfo("Asia/Tokyo")
     ).strftime("%Y年%m月%d日")
+
 
     # ========================================
     # Geminiクライアント
@@ -185,19 +187,34 @@ def generate_and_send():
 
     target_update_services = get_oldest_update_services(
         services,
-        limit=2,
+        limit=3,
     )
 
-    # バックグラウンド更新対象を1件決定
-    background_service = get_background_update_service(
-        services
-    )
 
-    log_info(
-        f"DB更新対象: {target_update_services}"
-    )
+    # バックグラウンド更新対象を決定
 
-    if background_service:
+    background_service = None
+
+    if len(target_update_services) < 3:
+
+        background_service = get_background_update_service(
+            services
+        )
+
+
+    # 更新対象をログに出力
+
+    log_info(f"DB更新対象: {target_update_services}")
+
+    if len(target_update_services) >= 3:
+
+        log_info(
+            "通常更新対象が3件のため、"
+            "バックグラウンド更新をスキップします。"
+        )
+
+    elif background_service:
+
         log_info(
             f"バックグラウンド更新対象: "
             f"{background_service}"
