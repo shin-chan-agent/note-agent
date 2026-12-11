@@ -1,5 +1,8 @@
-from pathlib import Path
+from copy import deepcopy
 import json
+import os
+from pathlib import Path
+import tempfile
 
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -29,7 +32,7 @@ def parse_datetime(date_text):
     """
     DBの日付文字列をdatetimeへ変換する。
 
-    タイムゾーンなしの場合は東京時間として扱う。
+    タイムゾーンなし、または日付のみの場合は東京時間として扱う。
     不正な日付の場合はNoneを返す。
     """
 
@@ -40,7 +43,6 @@ def parse_datetime(date_text):
         dt = datetime.fromisoformat(
             str(date_text)
         )
-
     except (TypeError, ValueError):
         return None
 
@@ -53,9 +55,7 @@ def parse_datetime(date_text):
 
 
 def create_default_knowledge():
-    """
-    初期状態のAI知識DBを作成する。
-    """
+    """初期状態のAI知識DBを作成する。"""
 
     return {
         "version": 1,
@@ -73,7 +73,7 @@ def create_default_knowledge():
                 "notes": [],
             }
             for service_id, service in AI_SERVICES.items()
-        }
+        },
     }
 
 
@@ -81,15 +81,13 @@ def load_knowledge():
     """
     AI知識DBを読み込む。
 
-    存在しない場合は初期DBを作成する。
+    ファイルが存在しない場合だけ初期DBを作成する。
+    既存ファイルのJSON破損時に初期DBで上書きしない。
     """
 
     if not KNOWLEDGE_FILE.exists():
-
         data = create_default_knowledge()
-
         save_knowledge(data)
-
         return data
 
     with open(
@@ -97,342 +95,205 @@ def load_knowledge():
         "r",
         encoding="utf-8",
     ) as f:
-
         data = json.load(f)
 
-    # servicesが存在しない場合の安全対策
-    if "services" not in data:
-        data["services"] = {}
+    if not isinstance(data, dict):
+        raise ValueError(
+            "AI知識DBの最上位構造がdictではありません。"
+        )
+
+    services = data.get("services")
+
+    if not isinstance(services, dict):
+        raise ValueError(
+            "AI知識DBのservicesがdictではありません。"
+        )
+
+    # 新しく追加されたAIサービスがあれば、空の初期枠を追加する。
+    for service_id, service in AI_SERVICES.items():
+        if service_id not in services:
+            services[service_id] = {
+                "name": service["name"],
+                "last_verified": None,
+                "updated_at": None,
+                "update_failed": False,
+                "sources": [],
+                "models": [],
+                "plans": [],
+                "features": [],
+                "limitations": [],
+                "notes": [],
+            }
 
     return data
 
 
-
-def get_article_knowledge(service_ids):
-    """
-    記事生成用に必要な情報だけを返す。
-
-    deprecated / discontinued の情報は記事生成用DBから除外する。
-    """
-
-    data = load_knowledge()
-
-    result = {}
-
-    for service_id in service_ids:
-
-        service = data["services"].get(
-            service_id
-        )
-
-        if not isinstance(service, dict):
-            continue
-
-        result[service_id] = {
-            "name": service.get("name"),
-            "updated_at": service.get("updated_at"),
-
-            "models": [
-                {
-                    "id": item.get("id"),
-                    "name": item.get("name"),
-                    "status": item.get("status"),
-                    "description": (
-                        item.get("description") or ""
-                    )[:80],
-                }
-                for item in filter_active_items(
-                    service.get("models") or []
-                )
-                if isinstance(item, dict)
-            ],
-
-            "plans": [
-                {
-                    "id": item.get("id"),
-                    "name": item.get("name"),
-                    "status": item.get("status"),
-                    "description": (
-                        item.get("description") or ""
-                    )[:80],
-                    "pricing": item.get("pricing") or [],
-                }
-                for item in filter_active_items(
-                    service.get("plans") or []
-                )
-                if isinstance(item, dict)
-            ],
-
-            "features": [
-                {
-                    "id": item.get("id"),
-                    "name": item.get("name"),
-                    "status": item.get("status"),
-                    "description": (
-                        item.get("description") or ""
-                    )[:80],
-                }
-                for item in filter_active_items(
-                    service.get("features") or []
-                )
-                if isinstance(item, dict)
-            ],
-
-            "limitations": [
-                {
-                    "id": item.get("id"),
-                    "name": item.get("name"),
-                    "status": item.get("status"),
-                    "description": (
-                        item.get("description") or ""
-                    )[:80],
-                }
-                for item in filter_active_items(
-                    service.get("limitations") or []
-                )
-                if isinstance(item, dict)
-            ],
-
-            "notes": [
-                {
-                    "title": item.get("title"),
-                    "status": item.get("status"),
-                    "description": (
-                        item.get("description") or ""
-                    )[:80],
-                }
-                for item in filter_active_items(
-                    service.get("notes") or []
-                )
-                if isinstance(item, dict)
-            ],
-        }
-
-    return result
-
-
 def save_knowledge(data):
     """
-    AI知識DBを保存する。
+    AI知識DBを一時ファイルへ書き込み、成功後に置き換える。
+
+    書き込み途中で例外が発生しても、元のDBファイルを残す。
     """
 
-    with open(
-        KNOWLEDGE_FILE,
-        "w",
-        encoding="utf-8",
-    ) as f:
+    KNOWLEDGE_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
-        json.dump(
-            data,
-            f,
-            ensure_ascii=False,
-            indent=4,
+    temp_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=KNOWLEDGE_FILE.parent,
+            prefix=f"{KNOWLEDGE_FILE.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temp_file:
+            temp_path = Path(temp_file.name)
+
+            json.dump(
+                data,
+                temp_file,
+                ensure_ascii=False,
+                indent=4,
+            )
+
+            temp_file.flush()
+            os.fsync(temp_file.fileno())
+
+        os.replace(
+            temp_path,
+            KNOWLEDGE_FILE,
         )
+
+    finally:
+        if temp_path and temp_path.exists():
+            try:
+                temp_path.unlink()
+            except OSError:
+                pass
 
     print("[INFO] AI知識DB保存")
     print(
         f"[DEBUG] 保存パス: {KNOWLEDGE_FILE}"
     )
     print(
-        f"[DEBUG] 更新日時: "
-        f"{KNOWLEDGE_FILE.stat().st_mtime}"
+        f"[DEBUG] 更新日時: {KNOWLEDGE_FILE.stat().st_mtime}"
     )
 
 
-def needs_update(service_id):
-    """
-    指定サービスのAI知識DB更新が必要か判定する。
+def _service_needs_update(service):
+    """読み込み済みサービス情報から更新要否を判定する。"""
 
-    True:
-        更新必要
-
-    False:
-        更新不要
-    """
-
-    data = load_knowledge()
-
-    service = data["services"].get(
-        service_id
-    )
-
-    if not service:
+    if not isinstance(service, dict):
         return True
 
-    # 前回取得失敗の場合は再取得
     if service.get("update_failed", False):
         return True
 
-    updated_at = service.get(
-        "updated_at"
-    )
-
-    if not updated_at:
-        return True
-
     updated_time = parse_datetime(
-        updated_at
+        service.get("updated_at")
     )
 
-    # 不正な日付の場合は安全のため更新
     if updated_time is None:
         return True
 
-    now = datetime.now(
-        timezone.utc
-    )
-
-    elapsed_seconds = (
-        now - updated_time
-    ).total_seconds()
-
     elapsed_days = (
-        elapsed_seconds / 86400
-    )
+        datetime.now(timezone.utc) - updated_time
+    ).total_seconds() / 86400
 
-    return (
-        elapsed_days
-        >= KNOWLEDGE_UPDATE_INTERVAL_DAYS
-    )
+    return elapsed_days >= KNOWLEDGE_UPDATE_INTERVAL_DAYS
+
+
+def needs_update(service_id):
+    """指定サービスのAI知識DB更新が必要か判定する。"""
+
+    data = load_knowledge()
+    service = data["services"].get(service_id)
+
+    return _service_needs_update(service)
 
 
 def needs_retry(service_id):
-    """
-    前回の更新が失敗したサービスは
-    再取得対象とする。
-    """
+    """前回の更新が失敗したサービスか判定する。"""
 
     data = load_knowledge()
+    service = data["services"].get(service_id)
 
-    service = data["services"].get(
-        service_id
-    )
-
-    if not service:
+    if not isinstance(service, dict):
         return True
 
-    return service.get(
-        "update_failed",
-        False,
+    return bool(
+        service.get("update_failed", False)
     )
 
 
 def is_knowledge_too_old(service_id):
     """
-    指定サービスのAI知識DBが
-    安全利用期限を超えて古くなっているか判定する。
+    最後の正常確認からMAX_KNOWLEDGE_AGE_DAYS以上経過したか判定する。
 
-    True:
-        最後の正常確認から
-        MAX_KNOWLEDGE_AGE_DAYS以上経過
-
-    False:
-        まだ安全利用期限内
-
-    日付が存在しない、または不正な場合は
-    安全のためTrueとする。
+    日付が存在しない、または不正な場合は安全のためTrueとする。
     """
 
     data = load_knowledge()
+    service = data["services"].get(service_id)
 
-    service = data["services"].get(
-        service_id
-    )
-
-    if not service:
-        return True
-
-    # 最後に正常確認できた日を使用
-    last_verified = service.get(
-        "last_verified"
-    )
-
-    if not last_verified:
+    if not isinstance(service, dict):
         return True
 
     verified_time = parse_datetime(
-        last_verified
+        service.get("last_verified")
     )
 
-    # 不正な日付の場合は安全のため古いと判定
     if verified_time is None:
         return True
 
-    now = datetime.now(
-        timezone.utc
-    )
-
-    elapsed_seconds = (
-        now - verified_time
-    ).total_seconds()
-
     elapsed_days = (
-        elapsed_seconds / 86400
-    )
+        datetime.now(timezone.utc) - verified_time
+    ).total_seconds() / 86400
 
-    return (
-        elapsed_days
-        >= MAX_KNOWLEDGE_AGE_DAYS
-    )
+    return elapsed_days >= MAX_KNOWLEDGE_AGE_DAYS
 
 
-def get_background_update_service(
-    exclude_services
-):
+def get_background_update_service(exclude_services):
     """
-    テーマ更新対象を除き、
-    更新日時が最も古いサービスを1件返す。
+    除外対象以外から更新日時が最も古いサービスを1件返す。
 
     一度も取得していないサービスを最優先する。
     更新失敗したサービスも再取得対象とする。
     """
 
     data = load_knowledge()
-
+    excluded = set(exclude_services or [])
     candidates = []
 
-    for service_id, service in data[
-        "services"
-    ].items():
-
-        if service_id in exclude_services:
+    for service_id, service in data["services"].items():
+        if service_id in excluded:
             continue
 
-        if not isinstance(service, dict):
-            candidates.append(
-                (None, service_id)
+        if not _service_needs_update(service):
+            continue
+
+        updated_time = None
+
+        if isinstance(service, dict):
+            updated_time = parse_datetime(
+                service.get("updated_at")
             )
-            continue
-
-        if not (
-            service.get("update_failed", False)
-            or needs_update(service_id)
-            or needs_retry(service_id)
-        ):
-            continue
-
-        updated_at = service.get(
-            "updated_at"
-        )
-
-        updated_time = parse_datetime(
-            updated_at
-        )
 
         candidates.append(
-            (
-                updated_time,
-                service_id,
-            )
+            (updated_time, service_id)
         )
 
     if not candidates:
         return None
 
     candidates.sort(
-        key=lambda x: (
-            x[0] is not None,
-            x[0] or datetime.min.replace(
+        key=lambda item: (
+            item[0] is not None,
+            item[0] or datetime.min.replace(
                 tzinfo=timezone.utc
             ),
         )
@@ -453,50 +314,38 @@ def get_oldest_update_services(
     """
 
     data = load_knowledge()
-
     candidates = []
 
     for service_id in service_ids:
+        service = data["services"].get(service_id)
 
-        service = data["services"].get(
-            service_id
-        )
+        if not _service_needs_update(service):
+            continue
 
-        if not isinstance(service, dict):
-            candidates.append(
-                (None, service_id)
+        updated_time = None
+
+        if isinstance(service, dict):
+            updated_time = parse_datetime(
+                service.get("updated_at")
             )
-            continue
-
-        # 更新失敗または更新期限到達を確認
-        if not (
-            service.get("update_failed", False)
-            or needs_update(service_id)
-            or needs_retry(service_id)
-        ):
-            continue
-
-        updated_at = service.get(
-            "updated_at"
-        )
-
-        updated_time = parse_datetime(
-            updated_at
-        )
 
         candidates.append(
             (updated_time, service_id)
         )
 
-    # 更新日時なし・不正な日付を最優先
     candidates.sort(
-        key=lambda x: (
-            x[0] is not None,
-            x[0] or datetime.min.replace(
+        key=lambda item: (
+            item[0] is not None,
+            item[0] or datetime.min.replace(
                 tzinfo=timezone.utc
             ),
         )
     )
+
+    try:
+        limit = max(0, int(limit))
+    except (TypeError, ValueError):
+        limit = 0
 
     return [
         service_id
@@ -505,107 +354,183 @@ def get_oldest_update_services(
 
 
 def mark_update_failed(service_id):
-    """
-    最新情報取得失敗を記録する。
-    """
+    """最新情報取得失敗を記録する。"""
 
     data = load_knowledge()
+    service = data["services"].get(service_id)
 
-    service = data["services"].get(
-        service_id
-    )
-
-    if service is None:
+    if not isinstance(service, dict):
         return
 
     service["update_failed"] = True
-
     save_knowledge(data)
 
 
 def get_service(service_id):
-    """
-    指定サービスの情報を取得する。
-    """
+    """指定サービスの情報を取得する。"""
 
     data = load_knowledge()
-
-    return data["services"].get(
-        service_id
-    )
-
-
-def get_services(service_ids):
-    """
-    指定したサービス情報を取得する。
-
-    deprecated / discontinued の項目は除外する。
-    """
-
-    data = load_knowledge()
-
-    services = {
-        service_id: data["services"][
-            service_id
-        ]
-        for service_id in service_ids
-        if service_id in data["services"]
-    }
-
-    for service in services.values():
-
-        for field in LIST_FIELDS:
-
-            if field in service:
-
-                service[field] = (
-                    filter_active_items(
-                        service[field]
-                    )
-                )
-
-    return services
+    return data["services"].get(service_id)
 
 
 def filter_active_items(items):
     """
-    現在利用可能な情報だけ抽出する。
+    現在利用可能な情報だけを抽出する。
 
-    deprecated:
-        非推奨のため除外
-
-    discontinued:
-        提供終了のため除外
+    不正な型の要素も除外し、item.get()による例外を防ぐ。
+    deprecated / discontinuedは除外する。
     """
+
+    if not isinstance(items, list):
+        return []
 
     return [
         item
         for item in items
-        if item.get(
-            "status",
-            "available",
-        )
-        not in [
-            "deprecated",
-            "discontinued",
-        ]
+        if isinstance(item, dict)
+        and item.get("status", "available")
+        not in ("deprecated", "discontinued")
     ]
+
+
+def _short_text(value, length=80):
+    if not isinstance(value, str):
+        return ""
+
+    return value[:length]
+
+
+def get_article_knowledge(service_ids):
+    """記事生成用に必要な情報だけを返す。"""
+
+    data = load_knowledge()
+    result = {}
+
+    for service_id in service_ids:
+        service = data["services"].get(service_id)
+
+        if not isinstance(service, dict):
+            continue
+
+        models = filter_active_items(
+            service.get("models", [])
+        )
+        plans = filter_active_items(
+            service.get("plans", [])
+        )
+        features = filter_active_items(
+            service.get("features", [])
+        )
+        limitations = filter_active_items(
+            service.get("limitations", [])
+        )
+        notes = filter_active_items(
+            service.get("notes", [])
+        )
+
+        result[service_id] = {
+            "name": service.get("name"),
+            "updated_at": service.get("updated_at"),
+            "models": [
+                {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "status": item.get("status"),
+                    "description": _short_text(
+                        item.get("description")
+                    ),
+                }
+                for item in models
+            ],
+            "plans": [
+                {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "status": item.get("status"),
+                    "description": _short_text(
+                        item.get("description")
+                    ),
+                    "pricing": (
+                        item.get("pricing")
+                        if isinstance(item.get("pricing"), list)
+                        else []
+                    ),
+                }
+                for item in plans
+            ],
+            "features": [
+                {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "status": item.get("status"),
+                    "description": _short_text(
+                        item.get("description")
+                    ),
+                }
+                for item in features
+            ],
+            "limitations": [
+                {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "status": item.get("status"),
+                    "description": _short_text(
+                        item.get("description")
+                    ),
+                }
+                for item in limitations
+            ],
+            "notes": [
+                {
+                    "id": item.get("id"),
+                    "title": item.get("title"),
+                    "status": item.get("status"),
+                    "description": _short_text(
+                        item.get("description")
+                    ),
+                }
+                for item in notes
+            ],
+        }
+
+    return result
+
+
+def get_services(service_ids):
+    """指定したサービス情報からdeprecated / discontinuedを除外して返す。"""
+
+    data = load_knowledge()
+    services = {}
+
+    for service_id in service_ids:
+        service = data["services"].get(service_id)
+
+        if not isinstance(service, dict):
+            continue
+
+        service_copy = deepcopy(service)
+
+        for field in LIST_FIELDS:
+            service_copy[field] = filter_active_items(
+                service_copy.get(field, [])
+            )
+
+        services[service_id] = service_copy
+
+    return services
 
 
 def update_service(
     service_id,
     service_data,
 ):
-    """
-    指定サービスの情報を完全更新する。
-    """
+    """指定サービスの情報を完全更新する。"""
+
+    if not isinstance(service_data, dict):
+        raise ValueError("service_dataはdictである必要があります。")
 
     data = load_knowledge()
-
-    data["services"][
-        service_id
-    ] = service_data
-
+    data["services"][service_id] = deepcopy(service_data)
     save_knowledge(data)
 
 
@@ -616,11 +541,15 @@ def merge_service(
     """
     指定サービスの情報を差分更新する。
 
-    新しい情報:
-    - 新規項目 → 追加
-    - 既存項目 → 更新
-    - 存在しない項目 → 維持
+    ・新規項目 → 追加
+    ・既存項目 → 更新
+    ・今回取得できなかった項目 → 原則維持
+    ・空リスト → 取得結果が不十分な可能性があるため、
+      既存項目のmissing_countを増やさず維持
     """
+
+    if not isinstance(service_data, dict):
+        raise ValueError("service_dataはdictである必要があります。")
 
     data = load_knowledge()
 
@@ -629,85 +558,70 @@ def merge_service(
     # ========================================
 
     if service_id not in data["services"]:
-
-        service_data.setdefault(
-            "update_failed",
-            False,
-        )
+        new_service = deepcopy(service_data)
+        new_service.setdefault("update_failed", False)
 
         for section in LIST_FIELDS:
+            section_items = new_service.get(section, [])
 
-            for item in service_data.get(
-                section,
-                [],
-            ):
-
-                item.setdefault(
-                    "missing_count",
-                    0,
+            if not isinstance(section_items, list):
+                raise ValueError(
+                    f"{section}はlistである必要があります。"
                 )
 
-        data["services"][
-            service_id
-        ] = service_data
+            for item in section_items:
+                if isinstance(item, dict):
+                    item.setdefault("missing_count", 0)
 
+        data["services"][service_id] = new_service
         save_knowledge(data)
 
-        print(
-            "[INFO] 新規サービス保存"
-        )
-
-        return data["services"][
-            service_id
-        ]
+        print("[INFO] 新規サービス保存")
+        return data["services"][service_id]
 
     # ========================================
     # 既存サービス
     # ========================================
 
-    current = data["services"][
-        service_id
-    ]
+    current = data["services"][service_id]
+
+    if not isinstance(current, dict):
+        raise ValueError(
+            f"既存サービスDBの構造が不正です: {service_id}"
+        )
 
     for key, value in service_data.items():
-
         if key in LIST_FIELDS:
+            if not isinstance(value, list):
+                raise ValueError(
+                    f"{key}はlistである必要があります。"
+                )
 
             current[key] = merge_list_items(
                 current.get(key, []),
                 value,
             )
 
-        elif isinstance(
-            value,
-            dict,
-        ):
-
-            if key not in current:
-                current[key] = value
-
+        elif isinstance(value, dict):
+            if key not in current or not isinstance(current[key], dict):
+                current[key] = deepcopy(value)
             else:
-                current[key].update(value)
+                current[key].update(deepcopy(value))
 
         else:
-
-            current[key] = value
+            current[key] = deepcopy(value)
 
     # ========================================
     # 今回取得できなかった項目を確認
     # ========================================
 
     for section in LIST_FIELDS:
+        if section not in service_data:
+            continue
 
         mark_missing_items(
-            current.get(
-                section,
-                [],
-            ),
-            service_data.get(
-                section,
-                [],
-            ),
+            current.get(section, []),
+            service_data[section],
         )
 
     # ========================================
@@ -715,7 +629,6 @@ def merge_service(
     # ========================================
 
     current["update_failed"] = False
-
     save_knowledge(data)
 
     return current
@@ -728,137 +641,101 @@ def mark_missing_items(
     """
     今回取得できなかった項目を管理する。
 
-    1回取得できない:
-        missing_count +1
+    1回取得できない：missing_count +1
+    MISSING_LIMIT回連続で取得できない：discontinued
+    再取得できた：missing_count = 0
 
-    MISSING_LIMIT回連続で取得できない:
-        discontinued
-
-    再び取得できた:
-        missing_count = 0
-        statusを新しい情報に更新
+    空リストの場合は、検索結果が不完全だった可能性を考慮し、
+    全項目のmissing_countを増やさない。
     """
+
+    if not isinstance(old_items, list):
+        return
+
+    if not isinstance(new_items, list) or not new_items:
+        return
 
     new_map = {
         item["id"]: item
         for item in new_items
-        if "id" in item
+        if isinstance(item, dict)
+        and isinstance(item.get("id"), str)
+        and item["id"].strip()
     }
 
     for old_item in old_items:
-
-        item_id = old_item.get(
-            "id"
-        )
-
-        if not item_id:
+        if not isinstance(old_item, dict):
             continue
 
-        # ====================================
-        # 今回も取得できた
-        # ====================================
+        item_id = old_item.get("id")
+
+        if not isinstance(item_id, str) or not item_id.strip():
+            continue
 
         if item_id in new_map:
-
             old_item["missing_count"] = 0
 
-            new_item = new_map[
-                item_id
-            ]
+            new_item = new_map[item_id]
 
             if "status" in new_item:
-
-                old_item["status"] = (
-                    new_item["status"]
-                )
-
-        # ====================================
-        # 今回取得できなかった
-        # ====================================
+                old_item["status"] = new_item["status"]
 
         else:
+            previous_count = old_item.get("missing_count", 0)
 
-            old_item[
-                "missing_count"
-            ] = (
-                old_item.get(
-                    "missing_count",
-                    0,
-                ) + 1
-            )
+            if not isinstance(previous_count, int) or previous_count < 0:
+                previous_count = 0
 
-            if (
-                old_item[
-                    "missing_count"
-                ]
-                >= MISSING_LIMIT
-            ):
+            old_item["missing_count"] = previous_count + 1
 
-                old_item[
-                    "status"
-                ] = "discontinued"
+            if old_item["missing_count"] >= MISSING_LIMIT:
+                old_item["status"] = "discontinued"
 
 
 def merge_list_items(
     current_list,
     new_list,
 ):
-    """
-    リスト型データを差分更新する。
+    """IDをキーにリスト型データを差分更新する。"""
 
-    ルール:
-    - 同じID → 新しい情報で更新
-    - 新しいID → 追加
-    - 新しい情報に存在しない項目 → 維持
-    """
+    if not isinstance(current_list, list):
+        current_list = []
 
+    if not isinstance(new_list, list):
+        raise ValueError("new_listはlistである必要があります。")
+
+    # 空リストは欠落情報として扱い、既存データを維持する。
     if not new_list:
         return current_list
 
     current_map = {
         item["id"]: item
         for item in current_list
-        if "id" in item
+        if isinstance(item, dict)
+        and isinstance(item.get("id"), str)
+        and item["id"].strip()
     }
 
     for new_item in new_list:
+        if not isinstance(new_item, dict):
+            raise ValueError("リスト要素はdictである必要があります。")
 
-        item_id = new_item.get(
-            "id"
-        )
+        item_id = new_item.get("id")
 
-        if not item_id:
-            continue
-
-        # ====================================
-        # 既存項目
-        # ====================================
+        if not isinstance(item_id, str) or not item_id.strip():
+            raise ValueError("リスト要素に有効なidがありません。")
 
         if item_id in current_map:
-
-            current_map[
-                item_id
-            ].update(new_item)
-
-            # 再取得できたので復活
-            current_map[
-                item_id
-            ]["missing_count"] = 0
-
-        # ====================================
-        # 新規項目
-        # ====================================
+            current_map[item_id].update(
+                deepcopy(new_item)
+            )
+            current_map[item_id]["missing_count"] = 0
 
         else:
-
-            new_item.setdefault(
-                "missing_count",
-                0,
-            )
-
-            current_list.append(
-                new_item
-            )
+            new_item_copy = deepcopy(new_item)
+            new_item_copy.setdefault("missing_count", 0)
+            current_list.append(new_item_copy)
+            current_map[item_id] = new_item_copy
 
     return current_list
 
@@ -867,29 +744,29 @@ def merge_list_by_id(
     old_list,
     new_list,
 ):
-    """
-    IDをキーにリストをマージする。
+    """IDをキーにリストをマージし、古いデータは削除しない。"""
 
-    ・新しいIDは追加
-    ・同じIDは上書き
-    ・古いデータは削除しない
-    """
+    old_list = old_list if isinstance(old_list, list) else []
+    new_list = new_list if isinstance(new_list, list) else []
 
-    merged = {
-        item["id"]: item
-        for item in old_list
-        if "id" in item
-    }
+    merged = {}
+
+    for item in old_list:
+        if (
+            isinstance(item, dict)
+            and isinstance(item.get("id"), str)
+            and item["id"].strip()
+        ):
+            merged[item["id"]] = deepcopy(item)
 
     for item in new_list:
-
-        if "id" not in item:
+        if (
+            not isinstance(item, dict)
+            or not isinstance(item.get("id"), str)
+            or not item["id"].strip()
+        ):
             continue
 
-        merged[
-            item["id"]
-        ] = item
+        merged[item["id"]] = deepcopy(item)
 
-    return list(
-        merged.values()
-    )
+    return list(merged.values())
