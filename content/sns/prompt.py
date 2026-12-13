@@ -56,6 +56,8 @@ def get_sns_prompt(article):
 　　　記事の内容の要点を伝え、興味を持ってもらう
 　　　最後にnote記事への自然なCTAを入れる
 
+・note記事へのCTAはテンプレート6のみに入れる
+
 
 【Threadsのルール】
 
