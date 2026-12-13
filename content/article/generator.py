@@ -76,11 +76,14 @@ def evaluate_article(
     """
     記事を評価し、スコアと判定結果を返す。
 
-    評価結果からスコアを取得できなかった場合は、
-    MAX_RETRY回まで評価のみ再実行する。
+    SCORE / SEO / DUPLICATE / LATESTのいずれかが
+    正しく取得できない場合は、MAX_RETRY回まで評価のみ再実行する。
+    0点は有効な評価値として扱う。
     """
 
-    for _ in range(MAX_RETRY):
+    last_evaluation = None
+
+    for attempt in range(MAX_RETRY):
 
         evaluation = quality_check(
             client,
@@ -98,28 +101,37 @@ def evaluate_article(
         duplicate_result = result["duplicate"]
         latest_result = result["latest"]
 
-        if score != 0:
-            break
+        evaluation_is_valid = (
+            score is not None
+            and seo_score is not None
+            and duplicate_result in ("OK", "NG")
+            and latest_result in ("OK", "NG")
+        )
+
+        if evaluation_is_valid:
+            return (
+                evaluation,
+                score,
+                seo_score,
+                duplicate_result,
+                latest_result,
+            )
+
+        last_evaluation = evaluation
 
         log_warning(
-            "評価のみ再実行します..."
+            "評価結果の形式が不正、または必要な項目が不足しています。"
+            "評価のみ再実行します。"
         )
 
-        time.sleep(
-            EVALUATION_RETRY_WAIT
-        )
+        if attempt < MAX_RETRY - 1:
+            time.sleep(
+                EVALUATION_RETRY_WAIT
+            )
 
-    if score == 0:
-        raise ValueError(
-            "評価結果からスコアを取得できませんでした"
-        )
-
-    return (
-        evaluation,
-        score,
-        seo_score,
-        duplicate_result,
-        latest_result,
+    raise ValueError(
+        "評価結果から必要な項目を取得できませんでした。"
+        f" 最終評価結果: {last_evaluation}"
     )
 
 
@@ -129,6 +141,8 @@ def generate_article(
     knowledge,
     past_articles_text,
 ):
+
+    last_error = None
 
     for attempt in range(MAX_RETRY):
 
@@ -142,6 +156,11 @@ def generate_article(
 
             generated_text = response.text
 
+            if not isinstance(generated_text, str) or not generated_text.strip():
+                raise ValueError(
+                    "記事生成結果が空です。"
+                )
+
             article = generated_text
 
             # 「タイトル：」より前の余計な文章を除去
@@ -152,17 +171,14 @@ def generate_article(
 
             # 文字数チェック
             if len(article) < 2000:
-                log_warning(
-                    "記事文字数不足。再生成します。"
+                raise ValueError(
+                    f"記事文字数不足: {len(article)}文字"
                 )
-                continue
 
             if len(article) > MAX_ARTICLE_LENGTH:
-                log_warning(
-                    f"記事文字数超過（{len(article)}文字）。"
-                    "再生成します。"
+                raise ValueError(
+                    f"記事文字数超過: {len(article)}文字"
                 )
-                continue
 
             # ========================================
             # 初回評価
@@ -222,7 +238,7 @@ def generate_article(
 
                 if not rewrite_prompt.strip():
                     log_info(
-                        "改善指示がないためリライトを終了します。"
+                        "必須の改善指示がないためリライトを終了します。"
                     )
                     break
 
@@ -232,6 +248,11 @@ def generate_article(
                     knowledge,
                     rewrite_prompt,
                 )
+
+                if not isinstance(article, str) or not article.strip():
+                    raise ValueError(
+                        "リライト結果が空です。"
+                    )
 
                 # リライト後の記事から余計な文章を除去
                 article = remove_before_title(
@@ -246,20 +267,12 @@ def generate_article(
                 # ====================================
 
                 if len(article) < 2000:
-                    log_warning(
-                        f"リライト後の記事が短すぎます（{len(article)}文字）。"
-                    )
-
                     raise ValueError(
                         f"リライト後の記事が短すぎます: "
                         f"{len(article)}文字"
                     )
 
                 if len(article) > MAX_ARTICLE_LENGTH:
-                    log_warning(
-                        f"リライト後の記事が長すぎます（{len(article)}文字）。"
-                    )
-
                     raise ValueError(
                         f"リライト後の記事が最大文字数を超えています: "
                         f"{len(article)}文字"
@@ -294,7 +307,7 @@ def generate_article(
                     f"SEOスコア：{seo_score}"
                 )
 
-                # 改善点がない場合
+                # 改善点がなく、重複・最新情報にも問題がない場合
                 if (
                     re.search(
                         r"改善点\s*[:：]?\s*なし",
@@ -356,12 +369,21 @@ def generate_article(
                     f"{len(article)}文字"
                 )
 
-            break
+            return {
+                "article": article,
+                "evaluation": evaluation,
+                "score": score,
+                "seo_score": seo_score,
+                "duplicate_result": duplicate_result,
+                "latest_result": latest_result,
+            }
 
         except GeminiDailyQuotaExceeded:
             raise
 
         except Exception as e:
+
+            last_error = e
 
             log_error(
                 f"Geminiエラー（{attempt + 1}回目）：{e}"
@@ -378,11 +400,6 @@ def generate_article(
                 GEMINI_RETRY_WAIT
             )
 
-    return {
-        "article": article,
-        "evaluation": evaluation,
-        "score": score,
-        "seo_score": seo_score,
-        "duplicate_result": duplicate_result,
-        "latest_result": latest_result,
-    }
+    raise RuntimeError(
+        f"記事生成に失敗しました: {last_error}"
+    )
