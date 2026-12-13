@@ -1,20 +1,14 @@
-import json
+import re
 import time
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 
-from config import (
-    MAX_RETRY,
-    GEMINI_RETRY_WAIT,
-    GEMINI_DAILY_QUOTA_MARKERS,
-)
+from config import MAX_RETRY
+from config import GEMINI_RETRY_WAIT
 
 from utils.logger import log_warning
 
 
 class GeminiDailyQuotaExceeded(Exception):
-    """Gemini APIの日次クォータ超過。"""
-
+    """Gemini APIの日次クォータ超過"""
     pass
 
 
@@ -23,115 +17,134 @@ RETRY_ERRORS = (
     "RESOURCE_EXHAUSTED",
     "503",
     "UNAVAILABLE",
-    "DEADLINE_EXCEEDED",
     "Gemini returned empty response",
     "RemoteProtocolError",
     "Server disconnected without sending a response",
 )
 
 
-def _error_context(exception):
-    """
-    SDK例外から判定に使える情報を可能な範囲で集める。
+# 「日次」であることを示す表現だけを判定する。
+# 単なる "429" は日次扱いしない。
+# "You exceeded your current quota" は、分・秒単位の制限や
+# 短いretryDelayが明示されていない場合に限り日次扱いする。
+DAILY_QUOTA_ERRORS = (
+    "perday",
+    "per_day",
+    "per day",
+    "dailyquota",
+    "daily quota",
+    "quota per day",
+    "requestsperday",
+    "requests_per_day",
+    "requests per day",
+    "generate_content_free_tier_requests",
+)
 
-    google-genaiのAPIErrorでは、code / status / message / details
-    などが保持されるため、str(exception)だけに依存しない。
+
+def _get_error_text(error):
+    """
+    例外の文字列に加え、Google GenAI例外が持つ属性も確認する。
+    SDKのバージョンによって属性構成が異なるため、
+    存在する属性だけを安全に文字列化する。
     """
 
-    parts = [str(exception)]
+    parts = [str(error)]
 
     for attribute in (
         "code",
         "status",
         "message",
         "details",
+        "response",
     ):
-        value = getattr(exception, attribute, None)
+        value = getattr(error, attribute, None)
 
-        if value is None:
-            continue
+        if value is not None:
+            parts.append(str(value))
 
-        if isinstance(value, (dict, list, tuple)):
-            try:
-                value = json.dumps(
-                    value,
-                    ensure_ascii=False,
-                    default=str,
-                )
-            except (TypeError, ValueError):
-                value = str(value)
-
-        parts.append(str(value))
-
-    # 重複を除いて読みやすくする。
-    unique_parts = []
-    seen = set()
-
-    for part in parts:
-        if part and part not in seen:
-            unique_parts.append(part)
-            seen.add(part)
-
-    return " | ".join(unique_parts)
+    return " ".join(parts)
 
 
-def _is_daily_quota_error(error_context):
+def _is_daily_quota_error(error_text):
     """
-    日次クォータを示す具体的な識別子がある場合だけTrueを返す。
+    エラー情報に日次制限を示す文字列が含まれるか判定する。
 
-    429やRESOURCE_EXHAUSTEDだけでは、分間制限・同時実行数制限などと
-    区別できないため日次クォータとは判定しない。
+    PerDayなどの明示的な日次情報を優先する。
+    "You exceeded your current quota"だけの場合は、
+    短いretryDelayや分・秒単位の制限情報がなければ
+    日次クォータ超過として扱う。
     """
 
-    normalized = error_context.lower()
+    normalized = error_text.lower()
+
+    if any(
+        marker.lower() in normalized
+        for marker in DAILY_QUOTA_ERRORS
+    ):
+        return True
+
+    generic_quota_message = (
+        "you exceeded your current quota"
+        in normalized
+    )
+
+    if not generic_quota_message:
+        return False
+
+    # 分・秒単位の制限であることが明示されている場合は、
+    # 日次クォータではなく一時的な制限としてリトライする。
+    short_window_markers = (
+        "perminute",
+        "per_minute",
+        "per minute",
+        "persecond",
+        "per_second",
+        "per second",
+        "requestsperminute",
+        "requests_per_minute",
+    )
+
+    if any(
+        marker in normalized
+        for marker in short_window_markers
+    ):
+        return False
+
+    # retryDelay / retry in が1時間未満なら一時的な制限とみなす。
+    retry_match = re.search(
+        r"(?:retry\s*(?:in|after)|retrydelay[^0-9]{0,12})"
+        r"\s*(\d+(?:\.\d+)?)\s*"
+        r"(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)",
+        normalized,
+    )
+
+    if retry_match:
+        amount = float(retry_match.group(1))
+        unit = retry_match.group(2)
+
+        if unit.startswith("s"):
+            retry_seconds = amount
+        elif unit.startswith("m"):
+            retry_seconds = amount * 60
+        else:
+            retry_seconds = amount * 3600
+
+        return retry_seconds >= 3600
+
+    return True
+
+
+def _is_retryable_error(error_text):
+    """
+    一時的なAPIエラーか判定する。
+    """
+
+    normalized = error_text.lower()
 
     return any(
         marker.lower() in normalized
-        for marker in GEMINI_DAILY_QUOTA_MARKERS
+        for marker in RETRY_ERRORS
     )
-
-
-def _retry_delay(exception, base_wait, attempt):
-    """
-    Retry-Afterヘッダーがあれば優先する。
-    なければ指数バックオフ（base_wait, 2*base_wait, 4*base_wait...）。
-    """
-
-    response = getattr(exception, "response", None)
-    headers = getattr(response, "headers", None)
-
-    if headers:
-        retry_after = None
-
-        try:
-            retry_after = headers.get("Retry-After")
-        except Exception:
-            retry_after = None
-
-        if retry_after:
-            try:
-                return max(0, float(retry_after))
-            except (TypeError, ValueError):
-                try:
-                    retry_time = parsedate_to_datetime(
-                        retry_after
-                    )
-
-                    if retry_time.tzinfo is None:
-                        retry_time = retry_time.replace(
-                            tzinfo=timezone.utc
-                        )
-
-                    seconds = (
-                        retry_time - datetime.now(timezone.utc)
-                    ).total_seconds()
-
-                    return max(0, seconds)
-
-                except (TypeError, ValueError, OverflowError):
-                    pass
-
-    return max(0, base_wait) * (2 ** attempt)
 
 
 def call_gemini(
@@ -146,26 +159,38 @@ def call_gemini(
     """
     Gemini API共通呼び出し。
 
-    ・日次クォータ超過：詳細をログに出し、即時専用例外を発生
-    ・429 / RESOURCE_EXHAUSTED：日次上限と断定せずリトライ
-    ・503 / UNAVAILABLE / 一時的な通信エラー：リトライ
-    ・その他のエラー：そのまま送出
+    429 RESOURCE_EXHAUSTED、503 UNAVAILABLE、
+    空レスポンスなどの一時的なエラーを自動リトライする。
+
+    日次クォータ超過の場合はリトライせず、
+    GeminiDailyQuotaExceededを発生させる。
+
+    日次制限と確認できない429は、分単位などの一時的な
+    制限の可能性があるため、通常のリトライ対象として扱う。
     """
 
-    try:
-        retry_limit = max(1, int(max_retry))
-    except (TypeError, ValueError):
-        retry_limit = max(1, MAX_RETRY)
+    if max_retry < 1:
+        raise ValueError(
+            "max_retryは1以上に設定してください。"
+        )
 
-    for attempt in range(retry_limit):
+    for attempt in range(max_retry):
+
         try:
+
             response = client.models.generate_content(
                 model=model,
                 contents=contents,
                 config=config,
             )
 
-            if not getattr(response, "text", None):
+            response_text = getattr(
+                response,
+                "text",
+                None,
+            )
+
+            if not isinstance(response_text, str) or not response_text.strip():
                 raise Exception(
                     "Gemini returned empty response"
                 )
@@ -176,50 +201,39 @@ def call_gemini(
             raise
 
         except Exception as e:
-            error_context = _error_context(e)
+
+            error = _get_error_text(e)
 
             # --------------------------------
             # 日次クォータ超過
             # --------------------------------
-            if _is_daily_quota_error(error_context):
+
+            if _is_daily_quota_error(error):
+
                 log_warning(
                     "Gemini APIの日次クォータを超過しました。"
                     "リトライせず処理を終了します。"
                 )
-                log_warning(
-                    f"Gemini APIエラー詳細: {error_context}"
-                )
-                raise GeminiDailyQuotaExceeded(
-                    error_context
-                ) from e
+
+                raise GeminiDailyQuotaExceeded(error) from e
 
             # --------------------------------
             # リトライ対象か判定
             # --------------------------------
-            retry = any(
-                keyword.lower() in error_context.lower()
-                for keyword in RETRY_ERRORS
-            )
 
-            if not retry:
+            if not _is_retryable_error(error):
                 raise
 
             log_warning(
                 f"Gemini APIリトライ "
-                f"({attempt + 1}/{retry_limit}) : {error_context}"
+                f"({attempt + 1}/{max_retry}) : {error}"
             )
 
-            if attempt == retry_limit - 1:
+            if attempt == max_retry - 1:
                 raise
 
-            delay = _retry_delay(
-                e,
-                wait,
-                attempt,
-            )
-
             log_warning(
-                f"{delay:.1f}秒待機します..."
+                f"{wait}秒待機します..."
             )
 
-            time.sleep(delay)
+            time.sleep(wait)
