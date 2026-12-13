@@ -28,6 +28,8 @@ from content.video.generator import generate_video_scripts
 
 from utils.knowledge_manager import (
     get_article_knowledge,
+    needs_update,
+    needs_retry,
     get_background_update_service,
     get_oldest_update_services,
     is_knowledge_too_old,
@@ -64,7 +66,8 @@ def send_error_notification(
     """
     エラー発生時にLINEへ通知する。
 
-    LINE通知自体の失敗で元のエラー処理を妨げない。
+    LINE通知自体の失敗で
+    元のエラー処理を妨げないようにする。
     """
 
     message = f"""🚨【Note AI Agent エラー】
@@ -84,7 +87,9 @@ def send_error_notification(
     try:
         send_line_messages(
             [
-                create_text_message(message)
+                create_text_message(
+                    message
+                )
             ]
         )
 
@@ -95,25 +100,6 @@ def send_error_notification(
     except Exception as e:
         log_error(
             f"エラー通知のLINE送信にも失敗しました: {e}"
-        )
-
-
-def log_update_result(label, result):
-    """fetch_latest_infoの結果を誤解のない形でログに出す。"""
-
-    succeeded = result.get("succeeded", [])
-    failed = result.get("failed", [])
-    skipped = result.get("skipped", [])
-
-    if failed:
-        log_warning(
-            f"{label}は一部失敗しました。"
-            f"成功: {succeeded} / 失敗: {failed} / スキップ: {skipped}"
-        )
-    else:
-        log_info(
-            f"{label}が完了しました。"
-            f"成功: {succeeded} / スキップ: {skipped}"
         )
 
 
@@ -144,6 +130,7 @@ def generate_and_send():
     ]
 
     if missing_secrets:
+
         message = (
             "GitHub Secretsの設定が不足しています: "
             + ", ".join(missing_secrets)
@@ -158,6 +145,7 @@ def generate_and_send():
 
         return
 
+
     # ========================================
     # 現在日付を日本時間で取得
     # ========================================
@@ -165,6 +153,7 @@ def generate_and_send():
     current_date = datetime.now(
         ZoneInfo("Asia/Tokyo")
     ).strftime("%Y年%m月%d日")
+
 
     # ========================================
     # Geminiクライアント
@@ -201,55 +190,62 @@ def generate_and_send():
         limit=3,
     )
 
-    # 通常更新対象が3件未満の場合のみ、
-    # テーマ対象外のサービスから背景更新を1件選ぶ。
+
+    # バックグラウンド更新対象を決定
+
     background_service = None
 
     if len(target_update_services) < 3:
+
         background_service = get_background_update_service(
             services
         )
 
-    log_info(
-        f"DB更新対象: {target_update_services}"
-    )
+
+    # 更新対象をログに出力
+
+    log_info(f"DB更新対象: {target_update_services}")
 
     if len(target_update_services) >= 3:
+
         log_info(
             "通常更新対象が3件のため、"
             "バックグラウンド更新をスキップします。"
         )
+
     elif background_service:
+
         log_info(
-            f"バックグラウンド更新対象: {background_service}"
+            f"バックグラウンド更新対象: "
+            f"{background_service}"
         )
 
-    # 日次クォータ超過を検知した場合、
-    # 残りの知識DB更新API呼び出しを停止するためのフラグ。
+    # ========================================
+    # 対象サービスの最新情報を取得
+    # ========================================
+
     daily_quota_exceeded = False
 
-    # ========================================
-    # 通常のAI知識DB更新
-    # ========================================
-
     if target_update_services:
+
         try:
-            update_result = fetch_latest_info(
+
+            fetch_latest_info(
                 client,
                 target_update_services,
             )
 
-            log_update_result(
-                "対象サービスのAI知識DB更新",
-                update_result,
+            log_info(
+                "対象サービスのAI知識DB更新が完了しました。"
             )
 
         except GeminiDailyQuotaExceeded as e:
+
             daily_quota_exceeded = True
 
             log_warning(
                 "Gemini APIの日次クォータ超過により、"
-                "対象サービスのAI知識DB更新を中断しました。"
+                "対象サービスのAI知識DB更新に失敗しました。"
             )
 
             send_error_notification(
@@ -258,6 +254,7 @@ def generate_and_send():
             )
 
         except Exception as e:
+
             log_error(
                 f"対象サービスのAI知識DB更新エラー: {e}"
             )
@@ -268,62 +265,30 @@ def generate_and_send():
             )
 
     else:
+
         log_info(
-            "対象サービスのAI知識DBは更新不要です。"
+            "対象サービスのAI知識DBは最新のため、"
+            "更新をスキップします。"
         )
 
-    # ========================================
-    # バックグラウンド更新
-    # ========================================
+    # 日次クォータ超過後に同じAPIを使うバックグラウンド更新を
+    # 続けても成功が見込めないため、追加呼び出しを行わない。
+    if daily_quota_exceeded and background_service:
 
-    if background_service and daily_quota_exceeded:
         log_warning(
-            "日次クォータ超過を検知したため、"
-            "バックグラウンド更新を実行しません。"
+            "日次クォータ超過を検出したため、"
+            "バックグラウンド更新をスキップします。"
         )
 
-    elif background_service:
-        try:
-            background_result = fetch_latest_info(
-                client,
-                [background_service],
-            )
-
-            log_update_result(
-                "バックグラウンドAI知識DB更新",
-                background_result,
-            )
-
-        except GeminiDailyQuotaExceeded as e:
-            daily_quota_exceeded = True
-
-            log_warning(
-                "Gemini API日次クォータ超過のため、"
-                "バックグラウンド更新を中断しました。"
-            )
-
-            send_error_notification(
-                "Gemini API日次クォータ超過（バックグラウンド更新）",
-                str(e),
-            )
-
-        except Exception as e:
-            log_warning(
-                f"バックグラウンドAI知識DB更新エラー: {e}"
-            )
-
-            send_error_notification(
-                "AI知識DBバックグラウンド更新エラー",
-                str(e),
-            )
+        background_service = None
 
     # ========================================
-    # 記事生成前のAI知識DB安全チェック
+    # 更新後の安全チェック
     # ========================================
 
-    # 更新対象に選ばれたサービスだけでなく、
-    # 今回の記事で使用する全サービスを確認する。
-    # 通常更新対象が0件の場合も必ず実行する。
+    # 通常更新対象だけでなく、記事で使用する全サービスを確認する。
+    # 更新対象が4件以上ある場合、通常更新から漏れたサービスが
+    # 安全利用期限を超えていないかも必ず確認する。
     expired_services = [
         service_id
         for service_id in services
@@ -331,6 +296,7 @@ def generate_and_send():
     ]
 
     if expired_services:
+
         message = (
             "AI知識DBの安全利用期限を超えたため、"
             "記事生成を中止します。\n"
@@ -347,9 +313,48 @@ def generate_and_send():
         return
 
     log_info(
-        "AI知識DBは安全利用期限内のため、"
-        "記事生成を続行します。"
+        "記事で使用するAI知識DBはすべて安全利用期限内です。"
     )
+
+    # ========================================
+    # バックグラウンド更新
+    # ========================================
+
+    if background_service:
+
+        try:
+
+            fetch_latest_info(
+                client,
+                [background_service],
+            )
+
+            log_info(
+                "バックグラウンドAI知識DB更新が完了しました。"
+            )
+
+        except GeminiDailyQuotaExceeded as e:
+
+            log_warning(
+                "Gemini API日次クォータ超過のため、"
+                "バックグラウンド更新をスキップします。"
+            )
+
+            send_error_notification(
+                "Gemini API日次クォータ超過（バックグラウンド更新）",
+                str(e),
+            )
+
+        except Exception as e:
+
+            log_warning(
+                f"バックグラウンドAI知識DB更新エラー: {e}"
+            )
+
+            send_error_notification(
+                "AI知識DBバックグラウンド更新エラー",
+                str(e),
+            )
 
     # ========================================
     # 記事生成用の知識を取得
@@ -382,6 +387,7 @@ def generate_and_send():
     # ========================================
 
     try:
+
         result = generate_article(
             client,
             prompt,
@@ -390,6 +396,7 @@ def generate_and_send():
         )
 
     except GeminiDailyQuotaExceeded as e:
+
         log_warning(
             "Gemini APIの日次クォータ超過のため、"
             "記事生成を中止します。"
@@ -409,6 +416,7 @@ def generate_and_send():
         return
 
     except Exception as e:
+
         log_error(
             f"記事生成エラー: {e}"
         )
@@ -438,6 +446,7 @@ def generate_and_send():
     # ========================================
 
     try:
+
         mark_combination_completed(
             theme,
             angle,
@@ -449,6 +458,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"組み合わせ履歴保存エラー: {e}"
         )
@@ -465,6 +475,7 @@ def generate_and_send():
     # ========================================
 
     try:
+
         (
             x_post,
             threads_post,
@@ -475,6 +486,7 @@ def generate_and_send():
         )
 
     except GeminiDailyQuotaExceeded as e:
+
         log_warning(
             "Gemini APIの日次クォータ超過のため、"
             "SNS投稿生成をスキップします。"
@@ -501,6 +513,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"SNS投稿生成エラー: {e}"
         )
@@ -510,21 +523,31 @@ def generate_and_send():
             str(e),
         )
 
-        x_post = "※SNS投稿の生成に失敗しました。"
-        threads_post = "※SNS投稿の生成に失敗しました。"
-        instagram_post = "※SNS投稿の生成に失敗しました。"
+        x_post = (
+            "※SNS投稿の生成に失敗しました。"
+        )
+
+        threads_post = (
+            "※SNS投稿の生成に失敗しました。"
+        )
+
+        instagram_post = (
+            "※SNS投稿の生成に失敗しました。"
+        )
 
     # ========================================
     # ショート動画台本生成
     # ========================================
 
     try:
+
         video_30 = generate_video_scripts(
             client,
             article,
         )
 
     except GeminiDailyQuotaExceeded as e:
+
         log_warning(
             "Gemini APIの日次クォータ超過のため、"
             "ショート動画台本生成をスキップします。"
@@ -541,6 +564,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"ショート動画台本生成エラー: {e}"
         )
@@ -550,7 +574,10 @@ def generate_and_send():
             str(e),
         )
 
-        video_30 = "※30秒動画台本の生成に失敗しました。"
+        video_30 = (
+            "※30秒動画台本の生成に失敗しました。"
+        )
+
 
     # ========================================
     # 品質ステータス
@@ -572,6 +599,7 @@ def generate_and_send():
     threads_post = threads_post.strip()
     instagram_post = instagram_post.strip()
     video_30 = video_30.strip()
+
 
     # ========================================
     # メール本文作成
@@ -610,7 +638,6 @@ def generate_and_send():
 # 30秒ショート動画台本
 
 {video_30}
-
 """
 
     email_body = markdown.markdown(
@@ -625,18 +652,19 @@ def generate_and_send():
         '<a href="https://note.com/shin_chan_ai/n/n7bec364e6cd2">https://note.com/shin_chan_ai/n/n7bec364e6cd2</a>',
     )
 
+
     # ========================================
     # 生成コンテンツ保存
     # ========================================
 
     try:
+
         save_dir = save_generated_contents(
             article=article,
             x_post=x_post,
             threads_post=threads_post,
             instagram_post=instagram_post,
             video_30=video_30,
-            video_60=video_60,
         )
 
         log_info(
@@ -644,6 +672,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"生成コンテンツ保存エラー: {e}"
         )
@@ -660,6 +689,7 @@ def generate_and_send():
     # ========================================
 
     try:
+
         save_article(
             title=extract_title(article),
             theme=theme,
@@ -672,6 +702,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"記事履歴保存エラー: {e}"
         )
@@ -688,6 +719,7 @@ def generate_and_send():
     # ========================================
 
     try:
+
         notification_message = f"""✅【Note AI Agent】
 
 記事の生成が完了しました。
@@ -714,6 +746,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"LINE完成通知エラー: {e}"
         )
@@ -723,11 +756,13 @@ def generate_and_send():
             str(e),
         )
 
+
     # ========================================
     # メール送信
     # ========================================
 
     try:
+
         send_email(
             subject=f"Note AI Agent｜記事生成完了｜{title}",
             body=email_body,
@@ -738,6 +773,7 @@ def generate_and_send():
         )
 
     except Exception as e:
+
         log_error(
             f"メール送信エラー: {e}"
         )
