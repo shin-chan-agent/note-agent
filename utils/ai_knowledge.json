@@ -10288,7 +10288,7 @@
             ],
             "last_verified": "2026-11-29",
             "status": "available",
-            "update_failed": false,
+            "update_failed": true,
             "api_pricing": [
                 {
                     "name": "GPT-6.2 Astra",

@@ -1,0 +1,53 @@
+[2026-12-13 09:20:28] [INFO] 対象サービス: ['chatgpt', 'gemini', 'canva']
+[2026-12-13 09:20:28] [INFO] DB更新対象: ['chatgpt', 'gemini', 'canva']
+[2026-12-13 09:20:28] [INFO] 通常更新対象が3件のため、バックグラウンド更新をスキップします。
+[2026-12-13 09:20:28] [INFO] chatgpt の最新情報を取得します
+[2026-12-13 09:20:29] [WARNING] Gemini APIリトライ (1/3) : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}} | 429 | RESOURCE_EXHAUSTED | You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ", "status": "RESOURCE_EXHAUSTED", "details": [{"@type": "type.googleapis.com/google.rpc.Help", "links": [{"description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits"}]}]}}
+[2026-12-13 09:20:29] [WARNING] 60.0秒待機します...
+[2026-12-13 09:21:29] [WARNING] Gemini APIリトライ (2/3) : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}} | 429 | RESOURCE_EXHAUSTED | You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ", "status": "RESOURCE_EXHAUSTED", "details": [{"@type": "type.googleapis.com/google.rpc.Help", "links": [{"description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits"}]}]}}
+[2026-12-13 09:21:29] [WARNING] 120.0秒待機します...
+[2026-12-13 09:23:29] [WARNING] Gemini APIリトライ (3/3) : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}} | 429 | RESOURCE_EXHAUSTED | You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ", "status": "RESOURCE_EXHAUSTED", "details": [{"@type": "type.googleapis.com/google.rpc.Help", "links": [{"description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits"}]}]}}
+[2026-12-13 09:23:29] [ERROR] chatgpt の最新情報更新に失敗しました: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}
+[2026-12-13 09:23:29] [ERROR] 対象サービスのAI知識DB更新エラー: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}
+[2026-12-13 09:23:29] [INFO] エラー通知をLINEへ送信しました。
+[2026-12-13 09:23:30] [INFO] AI知識DBは安全利用期限内のため、記事生成を続行します。
+[2026-12-13 09:23:33] [WARNING] 記事文字数不足。再生成します。
+[2026-12-13 09:23:37] [WARNING] 記事文字数不足。再生成します。
+[2026-12-13 09:23:42] [INFO] 記事スコア：88
+SCORE:88
+SEO:85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+・改善点なし
+
+【推奨】
+・ステップごとの具体例に、実際のSNS（Instagramなど）で使える一言プロンプトの例をもう1つ追加すると、初心者がさらにイメージしやすくなります。
+・CanvaのAI画像生成機能について、簡単な操作のコツを1行加えると、初心者への分かりやすさがさらに向上します。
+[2026-12-13 09:23:42] [INFO] 品質スコア：88
+[2026-12-13 09:23:42] [INFO] SEOスコア：85
+[2026-12-13 09:23:42] [WARNING] 1回目のリライトを開始します。
+[2026-12-13 09:23:45] [WARNING] Gemini APIリトライ (1/3) : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14.17964619s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '14s'}]}} | 429 | RESOURCE_EXHAUSTED | You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 14.17964619s. | {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14.17964619s.", "status": "RESOURCE_EXHAUSTED", "details": [{"@type": "type.googleapis.com/google.rpc.Help", "links": [{"description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits"}]}, {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"description": "Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.", "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count", "quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier", "quotaDimensions": {"location": "global", "model": "gemini-3.5-flash-lite"}, "quotaValue": "250000"}]}, {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "14s"}]}}
+[2026-12-13 09:23:45] [WARNING] 60.0秒待機します...
+[2026-12-13 09:24:46] [INFO] リライト後スコア：88
+SCORE:88
+SEO:85
+DUPLICATE: OK
+LATEST: OK
+
+改善点なし
+[2026-12-13 09:24:46] [INFO] 品質スコア：88
+[2026-12-13 09:24:46] [INFO] SEOスコア：85
+[2026-12-13 09:24:46] [INFO] 改善点がないためリライトを終了します。
+[2026-12-13 09:24:46] [WARNING] 最大回数リライトしましたが品質基準に届きませんでした。
+[2026-12-13 09:24:46] [WARNING] 最大回数リライトしましたがSEO基準に届きませんでした。
+[2026-12-13 09:24:46] [INFO] 記事生成成功のため、テーマ×切り口を履歴へ登録しました。
+[2026-12-13 09:24:50] [INFO] 生成コンテンツを保存しました: generated/2026/12/20261213_092450
+[2026-12-13 09:24:50] [INFO] 記事履歴を保存しました。
+[2026-12-13 09:24:51] [INFO] 記事完成通知をLINEへ送信しました。
+[2026-12-13 09:24:52] [INFO] 生成コンテンツをメールへ送信しました。
