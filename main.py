@@ -519,7 +519,7 @@ def generate_and_send():
     # ========================================
 
     try:
-        video_30, video_60 = generate_video_scripts(
+        video_30 = generate_video_scripts(
             client,
             article,
         )
@@ -540,11 +540,6 @@ def generate_and_send():
             "30秒動画台本は生成できませんでした。"
         )
 
-        video_60 = (
-            "※Gemini APIの日次クォータ超過のため、"
-            "60秒動画台本は生成できませんでした。"
-        )
-
     except Exception as e:
         log_error(
             f"ショート動画台本生成エラー: {e}"
@@ -556,7 +551,6 @@ def generate_and_send():
         )
 
         video_30 = "※30秒動画台本の生成に失敗しました。"
-        video_60 = "※60秒動画台本の生成に失敗しました。"
 
     # ========================================
     # 品質ステータス
@@ -578,7 +572,6 @@ def generate_and_send():
     threads_post = threads_post.strip()
     instagram_post = instagram_post.strip()
     video_30 = video_30.strip()
-    video_60 = video_60.strip()
 
     # ========================================
     # メール本文作成
@@ -618,11 +611,6 @@ def generate_and_send():
 
 {video_30}
 
----
-
-# 60秒ショート動画台本
-
-{video_60}
 """
 
     email_body = markdown.markdown(
