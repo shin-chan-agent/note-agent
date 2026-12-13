@@ -1,62 +1,110 @@
 import re
 
 
-def extract_score(text):
-    m = re.search(
-        r"SCORE\s*:\s*(\d+)",
+def _extract_score(text, label):
+    """
+    SCORE / SEOの数値を抽出する。
+
+    未記載・形式不正・0〜100の範囲外はNoneとする。
+    0点は有効な評価値として扱う。
+    """
+
+    if not isinstance(text, str):
+        return None
+
+    pattern = rf"^\s*(?:\*\*)?{label}(?:\*\*)?\s*:\s*(\d{{1,3}})\s*(?:点)?\s*$"
+
+    match = re.search(
+        pattern,
         text,
-        re.IGNORECASE,
+        re.IGNORECASE | re.MULTILINE,
     )
 
-    if m:
-        return int(m.group(1))
+    if not match:
+        return None
 
-    return 0
+    score = int(match.group(1))
+
+    if not 0 <= score <= 100:
+        return None
+
+    return score
+
+
+def extract_score(text):
+    return _extract_score(
+        text,
+        "SCORE",
+    )
 
 
 def extract_seo_score(text):
-    m = re.search(
-        r"SEO\s*:\s*(\d+)",
+    return _extract_score(
         text,
-        re.IGNORECASE,
+        "SEO",
     )
-
-    return int(m.group(1)) if m else 0
 
 
 def extract_duplicate_result(text):
-    m = re.search(
-        r"DUPLICATE\s*:\s*(OK|NG)",
+    if not isinstance(text, str):
+        return None
+
+    match = re.search(
+        r"^\s*(?:\*\*)?DUPLICATE(?:\*\*)?\s*:\s*(OK|NG)\s*$",
         text,
-        re.IGNORECASE,
+        re.IGNORECASE | re.MULTILINE,
     )
 
-    return m.group(1).upper() if m else "NG"
+    return match.group(1).upper() if match else None
 
 
 def extract_latest_result(text):
-    m = re.search(
-        r"LATEST\s*:\s*(OK|NG)",
+    if not isinstance(text, str):
+        return None
+
+    match = re.search(
+        r"^\s*(?:\*\*)?LATEST(?:\*\*)?\s*:\s*(OK|NG)\s*$",
         text,
-        re.IGNORECASE,
+        re.IGNORECASE | re.MULTILINE,
     )
 
-    return m.group(1).upper() if m else "NG"
+    return match.group(1).upper() if match else None
 
 
 def extract_improvements(text):
-    m = re.search(
-        r"【必須】\s*(.*?)(?:【推奨】|$)",
+    """
+    【必須】の改善指示だけを抽出する。
+
+    【推奨】は品質基準未達の必須修正ではないため、
+    リライト指示には含めない。
+    """
+
+    if not isinstance(text, str):
+        return ""
+
+    match = re.search(
+        r"【必須】\s*(.*?)(?=【推奨】|$)",
         text,
         re.DOTALL,
     )
 
-    if not m:
+    if not match:
         return ""
 
-    improvements = m.group(1).strip()
+    improvements = match.group(1).strip()
 
-    if improvements == "なし":
+    normalized = re.sub(
+        r"[\s。．.!！]+",
+        "",
+        improvements,
+    )
+
+    if normalized in (
+        "",
+        "なし",
+        "改善点なし",
+        "該当なし",
+    ):
         return ""
 
     return improvements
