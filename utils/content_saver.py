@@ -12,7 +12,6 @@ def save_generated_contents(
     threads_post,
     instagram_post,
     video_30,
-    video_60,
 ):
     """
     生成したコンテンツをGitHubリポジトリへ保存する。
@@ -46,7 +45,6 @@ def save_generated_contents(
         "threads.txt": threads_post,
         "instagram.txt": instagram_post,
         "video_30.txt": video_30,
-        "video_60.txt": video_60,
     }
 
     for filename, content in contents.items():
