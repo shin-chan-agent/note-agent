@@ -1,19 +1,25 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+import requests
 
 from utils.logger import (
     log_info,
     log_error,
+    log_warning,
 )
-
-from google.genai import types
 
 from config import (
     AI_SERVICES,
     GEMINI_MODEL_LATEST,
 )
 
-from utils.gemini_client import call_gemini
+from utils.gemini_client import (
+    call_gemini,
+    GeminiDailyQuotaExceeded,
+)
 
 from utils.json_parser import parse_json
 
@@ -25,161 +31,176 @@ from utils.knowledge_manager import (
 )
 
 
-def create_prompt(service):
-    """
-    最新情報取得用プロンプトを作成する。
-    """
+class OfficialPageTextParser(HTMLParser):
+    """HTMLから本文テキストを抽出する簡易パーサー。"""
 
-    official_domains = "\n".join(
-        f"- {domain}"
-        for domain in service["official_domains"]
+    SKIP_TAGS = {
+        "script", "style", "noscript", "svg", "iframe",
+        "nav", "footer", "header", "aside",
+    }
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in self.SKIP_TAGS:
+            self.skip_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag.lower() in self.SKIP_TAGS and self.skip_depth:
+            self.skip_depth -= 1
+
+    def handle_data(self, data):
+        if not self.skip_depth:
+            text = " ".join(data.split())
+            if text:
+                self.parts.append(text)
+
+
+def _is_official_url(url, allowed_domains):
+    """取得後のURLが設定済み公式ドメイン内か確認する。"""
+
+    host = (urlparse(url).hostname or "").lower()
+
+    return any(
+        host == domain.lower()
+        or host.endswith("." + domain.lower())
+        for domain in allowed_domains
+    )
+
+
+def fetch_official_sources(service):
+    """設定された公式ページだけを取得する。"""
+
+    sources = []
+    allowed_domains = service.get("official_domains", [])
+
+    for source in service.get("official_sources", []):
+        url = source.get("url", "")
+        name = source.get("name", url)
+
+        try:
+            response = requests.get(
+                url,
+                headers={
+                    "User-Agent": "shin-chan-agent/1.0 (+official information checker)"
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+
+            if not _is_official_url(
+                response.url,
+                allowed_domains,
+            ):
+                log_error(
+                    f"公式ドメイン外へのリダイレクトを検出: {name} / {response.url}"
+                )
+                continue
+
+            parser = OfficialPageTextParser()
+            parser.feed(response.text)
+            page_text = "\n".join(parser.parts)
+
+            if len(page_text) < 200:
+                log_warning(
+                    f"公式ページから十分な本文を取得できません: {name}"
+                )
+                continue
+
+            sources.append({
+                "name": name,
+                "url": response.url,
+                "text": page_text[:10000],
+                "fetched_at": datetime.now(
+                    ZoneInfo("Asia/Tokyo")
+                ).isoformat(timespec="seconds"),
+            })
+
+            log_info(
+                f"公式情報を取得: {name} ({len(page_text)}文字)"
+            )
+
+        except requests.RequestException as e:
+            log_warning(
+                f"公式ページ取得失敗: {name} / {e}"
+            )
+        except Exception as e:
+            log_warning(
+                f"公式ページ解析失敗: {name} / {e}"
+            )
+
+    if not sources:
+        raise RuntimeError(
+            f"公式情報を1件も取得できませんでした: {service['name']}"
+        )
+
+    return sources
+
+
+def create_prompt(service, sources):
+    """取得済みの公式ページ本文だけを使う情報整理プロンプト。"""
+
+    source_text = "\n\n".join(
+        f"【公式情報源{i}】\n"
+        f"名称: {source['name']}\n"
+        f"URL: {source['url']}\n"
+        f"取得日時: {source['fetched_at']}\n"
+        f"本文:\n{source['text']}"
+        for i, source in enumerate(sources, start=1)
     )
 
     return f"""
 あなたはAIサービスの公式情報を整理する専門家です。
 
-Google Searchを利用し、
-「{service["name"]}」の最新情報を取得してください。
+対象サービス: {service['name']}
 
-【情報取得ルール】
+以下に提示する公式ページの取得済み本文だけを根拠に、AI知識DB用JSONを作成してください。
+Google検索、外部サイト、学習済み知識、推測による情報補完は禁止です。
 
-以下の公式ドメインを最優先してください。
+【情報の取り扱い】
+・提示した公式ページに明記されている事実だけを採用してください。
+・本文に根拠がないモデル名、料金、機能、提供状況は追加しないでください。
+・モデル一覧や料金表がページにない場合、網羅したふりをせず、確認できた項目だけを出力してください。
+・公開予定・提供予定の情報は、現在利用可能な情報として扱わないでください。
+・statusは available / deprecated / discontinued のいずれかを使用してください。
+・状態を公式本文から判断できない項目は出力しないでください。
+・sourcesには、実際に提示されたURLだけを記載してください。
+・sourcesのverified_atには、各情報源の取得日（YYYY-MM-DD）を設定してください。
+・日付や価格を本文から確認できない場合は推測せずnullまたは空配列にしてください。
+・同じ項目の重複登録を避けてください。
 
-{official_domains}
-
-これらのドメインに情報が存在しない場合のみ、
-信頼できる第三者サイトを利用してください。
-
-【重要】
-
-・公式サイトを最優先してください。
-・公式ドキュメントを優先してください。
-・推測は禁止です。
-・情報が存在しない項目は、
-　　"null" または "[]"
-　を設定してください。
-
-【取得対象】
-
-・利用可能なモデル
-　　→ すべて列挙してください。
-　　　 無料・有料を問いません。
-　　　 API専用モデルも含めてください。
-・料金プラン
-・API料金
-・機能
-　　→ 主要機能を漏れ無く列挙してください。
-・制限事項
-・注意事項
-
-【情報の条件】
-
-・現在提供中の情報を取得してください。
-・公開予定・提供予定・開発予定の情報は含めないでください。
-・非推奨だが利用可能なものは "deprecated" を設定してください。
-・提供終了・新規利用不可のものは "discontinued" を設定してください。
-・現在利用可能なものは "available" を設定してください。
-
-【statusルール】
-
-各項目には必ず "status" を含めてください。
-使用できる値は次の3つのみです。
-
-　・available
-　　　現在利用可能
-　・deprecated
-　　　非推奨だが利用可能
-　・discontinued
-　　　提供終了・新規利用不可
-
-statusが判断できない場合は推測せず、availableを使用してください。
+【取得済み公式情報】
+{source_text}
 
 【出力】
+JSONのみ。Markdown、コードブロック、説明、コメントは禁止。
 
-・JSONのみ返してください。
-・Markdown禁止
-・コードブロック禁止
-・説明禁止
-・コメント禁止
-
-以下のJSON構造を厳密に守ってください。
-
+JSON構造:
 {{
   "name": "",
-  "status": "",
+  "status": "available",
   "last_verified": "",
   "updated_at": "",
   "sources": [
-    {{
-      "name": "",
-      "url": "",
-      "verified_at": ""
-    }}
+    {{"name": "", "url": "", "verified_at": ""}}
   ],
   "models": [
-    {{
-      "id": "",
-      "name": "",
-      "aliases": [],
-      "status": "",
-      "effective_date": "",
-      "last_updated": "",
-      "description": "",
-      "modalities": [],
-      "api_available": true
-    }}
+    {{"id": "", "name": "", "aliases": [], "status": "available", "effective_date": null, "last_updated": null, "description": "", "modalities": [], "api_available": null}}
   ],
   "plans": [
-    {{
-      "id": "",
-      "name": "",
-      "aliases": [],
-      "status": "",
-      "effective_date": "",
-      "last_updated": "",
-      "billing": "",
-      "description": "",
-      "pricing": [
-        {{
-          "name": "",
-          "unit": "",
-          "price": "",
-          "currency": ""
-        }}
-      ]
-    }}
+    {{"id": "", "name": "", "aliases": [], "status": "available", "effective_date": null, "last_updated": null, "billing": "", "description": "", "pricing": [{{"name": "", "unit": "", "price": "", "currency": ""}}]}}
   ],
   "features": [
-    {{
-      "id": "",
-      "name": "",
-      "aliases": [],
-      "status": "",
-      "effective_date": "",
-      "last_updated": "",
-      "description": "",
-      "category": ""
-    }}
+    {{"id": "", "name": "", "aliases": [], "status": "available", "effective_date": null, "last_updated": null, "description": "", "category": ""}}
   ],
   "limitations": [
-    {{
-      "id": "",
-      "name": "",
-      "status": "",
-      "last_updated": "",
-      "description": "",
-      "category": ""
-    }}
+    {{"id": "", "name": "", "status": "available", "last_updated": null, "description": "", "category": ""}}
   ],
   "notes": [
-    {{
-      "id": "",
-      "title": "",
-      "category": "",
-      "status": "",
-      "description": "",
-      "last_updated": ""
-    }}
+    {{"id": "", "title": "", "category": "", "status": "available", "description": "", "last_updated": null}}
   ]
 }}
 """
@@ -270,6 +291,12 @@ def validate_service_data(service_data, service_id):
         )
         return False
 
+    if not sources:
+        log_error(
+            f"公式情報源がsourcesに含まれていません: {service_id}"
+        )
+        return False
+
     for index, source in enumerate(sources):
 
         if not isinstance(source, dict):
@@ -279,29 +306,27 @@ def validate_service_data(service_data, service_id):
             )
             return False
 
+        if not source.get("url"):
+            log_error(
+                f"sources[{index}]にURLがありません: {service_id}"
+            )
+            return False
+
     return True
 
 
 def fetch_service_info(client, service_id):
-    """
-    1サービス分の最新情報を取得する。
-    """
+    """公式ページを取得し、GeminiでDB形式へ整理する。"""
 
     service = AI_SERVICES[service_id]
+    official_sources = fetch_official_sources(service)
+    prompt = create_prompt(service, official_sources)
 
-    prompt = create_prompt(service)
-
+    # Google Search groundingは使用しない。
     response = call_gemini(
         client,
         model=GEMINI_MODEL_LATEST,
         contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[
-                types.Tool(
-                    google_search=types.GoogleSearch()
-                )
-            ]
-        ),
     )
 
     if not response.text:
@@ -326,75 +351,63 @@ def fetch_service_info(client, service_id):
         log_error(str(e))
         return None
 
-    # ==========================
-    # JSON構造チェック
-    # ==========================
-
     if not validate_service_data(
         service_data,
         service_id,
     ):
         return None
 
-    # ==========================
-    # AI知識DBデータ軽量化
-    # ==========================
+    # Geminiが提示されたもの以外のURLを返していないか確認する。
+    allowed_urls = {
+        source["url"]
+        for source in official_sources
+    }
 
-    # ① sourcesを最大5件
-    if "sources" in service_data:
-        service_data["sources"] = (
-            service_data["sources"][:5]
+    for source in service_data.get("sources", []):
+        if source.get("url") not in allowed_urls:
+            log_error(
+                f"未取得の情報源URLが含まれています: {service_id} / {source.get('url')}"
+            )
+            return None
+
+    # sourcesは実際に取得した公式情報源に限定する。
+    fetched_at_by_url = {
+        source["url"]: source["fetched_at"][:10]
+        for source in official_sources
+    }
+
+    service_data["sources"] = [
+        {
+            "name": source.get("name", ""),
+            "url": source["url"],
+            "verified_at": fetched_at_by_url[source["url"]],
+        }
+        for source in service_data.get("sources", [])
+    ][:5]
+
+    if not service_data["sources"]:
+        log_error(
+            f"取得済み公式情報源がJSONに反映されていません: {service_id}"
         )
+        return None
 
-    # ② descriptionを200文字まで
+    # DBデータ軽量化
     for section in [
         "models",
         "features",
         "limitations",
         "notes",
     ]:
-        for item in service_data.get(
-            section,
-            [],
-        ):
-            if "description" in item:
-                description = item.get(
-                    "description"
-                )
+        for item in service_data.get(section, []):
+            description = item.get("description")
+            if isinstance(description, str):
+                item["description"] = description[:200]
 
-                if isinstance(
-                    description,
-                    str,
-                ):
-                    item["description"] = (
-                        description[:200]
-                    )
-
-    # ③ aliasesを最大3件
-    for section in [
-        "models",
-        "plans",
-        "features",
-    ]:
-        for item in service_data.get(
-            section,
-            [],
-        ):
-            if "aliases" in item:
-
-                aliases = item.get(
-                    "aliases"
-                )
-
-                if isinstance(
-                    aliases,
-                    list,
-                ):
-                    item["aliases"] = aliases[:3]
-
-    # ==========================
-    # DB更新日時
-    # ==========================
+    for section in ["models", "plans", "features"]:
+        for item in service_data.get(section, []):
+            aliases = item.get("aliases")
+            if isinstance(aliases, list):
+                item["aliases"] = aliases[:3]
 
     now = datetime.now(
         ZoneInfo("Asia/Tokyo")
@@ -403,8 +416,12 @@ def fetch_service_info(client, service_id):
     service_data["updated_at"] = now
     service_data["last_verified"] = now
 
+    # 公式ページは全モデル・全機能の完全な一覧とは限らないため、
+    # 今回見つからなかった項目を提供終了扱いにしない。
+    service_data["_inventory_complete"] = False
+
     log_info(
-        f"取得サービス: {service_id}"
+        f"公式情報の整理完了: {service_id} / 取得元 {len(official_sources)}件"
     )
 
     return service_data
@@ -431,10 +448,23 @@ def fetch_latest_info(client, services):
             f"{service_id} の最新情報を取得します"
         )
 
-        service_data = fetch_service_info(
-            client,
-            service_id,
-        )
+        try:
+            service_data = fetch_service_info(
+                client,
+                service_id,
+            )
+
+        except GeminiDailyQuotaExceeded:
+            # 日次クォータ超過は同じAPIへの後続呼び出しを止めるため、
+            # main.py側へ伝えて既存の停止処理に任せる。
+            raise
+
+        except Exception as e:
+            log_error(
+                f"{service_id} の公式情報取得に失敗しました: {e}"
+            )
+            mark_update_failed(service_id)
+            continue
 
         if service_data is None:
             mark_update_failed(
