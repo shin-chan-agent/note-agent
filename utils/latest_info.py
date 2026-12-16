@@ -19,6 +19,7 @@ from config import (
 from utils.gemini_client import (
     call_gemini,
     GeminiDailyQuotaExceeded,
+    GeminiServiceUnavailable,
 )
 
 from utils.json_parser import parse_json
@@ -477,9 +478,9 @@ def fetch_latest_info(client, services):
                 service_id,
             )
 
-        except GeminiDailyQuotaExceeded:
-            # 日次クォータ超過は同じAPIへの後続呼び出しを止めるため、
-            # main.py側へ伝えて既存の停止処理に任せる。
+        except (GeminiDailyQuotaExceeded, GeminiServiceUnavailable):
+            # 日次クォータ超過・503連続発生は同じAPIへの後続呼び出しを
+            # 止める必要があるため、main.py側へ伝える。
             raise
 
         except Exception as e:
