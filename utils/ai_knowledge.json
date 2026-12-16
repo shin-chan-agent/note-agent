@@ -2,32 +2,12 @@
     "services": {
         "chatgpt": {
             "name": "ChatGPT",
-            "updated_at": "2026-11-29",
+            "updated_at": "2026-12-16",
             "sources": [
                 {
-                    "name": "ChatGPT Models Explained - Coursera",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKkOmN7VrOVchYeUGeChaZYk0QzteJIeLytGSgasdRm6_Dpcvp7xe090ni9oduNjSBx8UiC3SDt_rHagCGebYlpnUegfKkHmaWAmFSHkwrpuqgnsf-R6xTcObClCtugJEEML3KHOwwjpGWMs1CHFNgZemcL6o=",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Understanding ChatGPT Limitations - Coursera",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoPO2pAPBWexE0EDSIk8XrPvpALq7tGU5nIiXTkfO_dFjP9poiSn1DhDW5n87inkyIdDyCVQ7vk7xXGo-My4XDJKullAIuHJ7zBpCVaHVZXhPAL7eZQbvLpjWIh-orMyL0rwa4Vlf7gWp5PNAGa2aq",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "The Biggest Limitations Of ChatGPT - Engadget",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_WauVp2lQtqTm04UKiMcWjjfv_sB1rIbeVUZvaiPZdjaUOSxD718RcPZZBFc5ssD2YbTxIYezc9HGWA7wbakIV-leD16YIAbQYD8gUSa79-K_--5q2QTJZSDiYlaFegOXlyGspoC_68-JV8IL7dgao-SSLbuiIlg=",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "ChatGPT Models: All 45 GPT Versions Up to GPT-6.2 - Gradually AI",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBoQ4cgU9H3EIU1LHNq4ZRpLbnLxWcEItmQZy_-5IscoQ2ZEHTft8yLnDRNiLWPF2dMeyT3PvfTSQ0gZf1Zf9Gi6COFFVTsx4qVR9zpN9ZTJfq7jYjbWw1By0-HvNBNuimbeZS1M8l4Q==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "ChatGPT capabilities overview | OpenAI Help Center",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3IEc59iIfHwNfYJJq688HZD70GV6U9Eul884jEWYx5Vwsoaeo4epV96x9Ysh-RZd224Oh6AJKIiV_Ymxf7gSeDcMAhB6P-D9kDaMLpjxkahHw4fsZVDzVav1tstlANK4XpVKMGqJPjqHKG5DsHpKKjJ5-HAtcqcA5iTxvhqzZzlxW7uw=",
-                    "verified_at": "2026-11-28"
+                    "name": "ChatGPT Release Notes",
+                    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+                    "verified_at": "2026-12-16"
                 }
             ],
             "models": [
@@ -2652,6 +2632,24 @@
                     ],
                     "api_available": true,
                     "missing_count": 0
+                },
+                {
+                    "id": "gpt-6.3-astra",
+                    "name": "GPT-6.3 Astra",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-11",
+                    "description": "Brings improvements to coding, visual design, and analysis. Supports analyzing uploaded videos and audio.",
+                    "modalities": [
+                        "text",
+                        "code",
+                        "visual",
+                        "audio",
+                        "video"
+                    ],
+                    "api_available": null,
+                    "missing_count": 0
                 }
             ],
             "plans": [
@@ -2792,20 +2790,13 @@
                     "id": "chatgpt-edu",
                     "name": "ChatGPT Edu",
                     "aliases": [],
-                    "status": "discontinued",
+                    "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-07-02T00:00:00Z",
-                    "billing": "custom",
-                    "description": "教育機関向けのカスタムプランです。",
-                    "pricing": [
-                        {
-                            "name": "custom_quote",
-                            "unit": "negotiated",
-                            "price": "custom",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 2
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "chatgpt-for-academic-researchers",
@@ -2879,44 +2870,26 @@
                 {
                     "id": "chatgpt-go",
                     "name": "ChatGPT Go",
-                    "aliases": [
-                        "Go"
-                    ],
-                    "status": "discontinued",
+                    "aliases": [],
+                    "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-10-21T00:00:00Z",
-                    "billing": "monthly",
-                    "description": "FreeとPlusの中間のプランで、メッセージ、ファイルアップロード、画像生成がFreeプランの約10倍利用可能です。GPT-5.6 (Thinking)およびミニモデルへのアクセスが含まれます。広告がサポートされる可能性があります。",
-                    "pricing": [
-                        {
-                            "name": "monthly_fee",
-                            "unit": "month",
-                            "price": "8",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 2
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "chatgpt-plus",
                     "name": "ChatGPT Plus",
-                    "aliases": [
-                        "Plus"
-                    ],
-                    "status": "discontinued",
+                    "aliases": [],
+                    "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-10-21T00:00:00Z",
-                    "billing": "monthly",
-                    "description": "ChatGPTウェブアプリへの強化されたアクセスを提供するサブスクリプションプランで、月額20ドルです。より多くのメッセージ、より高度なツール、高い利用可能性を提供します。通常、GPT-5.6モデルファミリーへのアクセス、データ分析や画像ツールなどのより高い制限、先進的な推論モード、画像生成、ファイルアップロード、音声会話、メモリ、プロジェクト、カスタムGPTsへのアクセスが含まれます。ピーク時でも優先アクセスが可能です。広告は表示されません。",
-                    "pricing": [
-                        {
-                            "name": "monthly_fee",
-                            "unit": "month",
-                            "price": "20",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 2
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "chatgpt-pro-100",
@@ -2963,48 +2936,26 @@
                 {
                     "id": "chatgpt-business",
                     "name": "ChatGPT Business",
-                    "aliases": [
-                        "Business plan"
-                    ],
-                    "status": "discontinued",
+                    "aliases": [],
+                    "status": "available",
                     "effective_date": null,
                     "last_updated": null,
-                    "billing": "monthly, annually",
-                    "description": "For teams. Allows management of users, billing, usage, and security from one place. Strong connector ecosystem for workflow integration. Data does not train OpenAI's models. Standard seats include access to ChatGPT and Codex.",
-                    "pricing": [
-                        {
-                            "name": "Per user (annual billing)",
-                            "unit": "user/month",
-                            "price": "20",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Per user (monthly billing)",
-                            "unit": "user/month",
-                            "price": "25",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 7
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "chatgpt-enterprise",
                     "name": "ChatGPT Enterprise",
                     "aliases": [],
-                    "status": "discontinued",
-                    "effective_date": "2023-08-28T00:00:00Z",
-                    "last_updated": "2026-11-03T00:00:00Z",
-                    "billing": "custom",
-                    "description": "組織向けのマネージドChatGPTプランで、エンタープライズグレードのプライバシーとセキュリティ、一元化された管理コントロール、高度なChatGPT機能へのアクセスを提供します。モデルトレーニングからのデフォルトのオプトアウト、無制限のGPT-4アクセス、より長いコンテキストウィンドウ、高度なデータ分析機能、カスタマイズオプションなどが含まれます。広告は表示されません。",
-                    "pricing": [
-                        {
-                            "name": "custom_quote",
-                            "unit": "negotiated_annually",
-                            "price": "custom",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 2
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "api-token-based",
@@ -3752,23 +3703,14 @@
                 {
                     "id": "chatgpt-free",
                     "name": "ChatGPT Free",
-                    "aliases": [
-                        "Free"
-                    ],
-                    "status": "discontinued",
-                    "effective_date": "2022-11-30T00:00:00Z",
-                    "last_updated": "2026-10-21T00:00:00Z",
-                    "billing": "monthly",
-                    "description": "限定的なChatGPTアクセスを無料で提供します。通常、GPT-5.6 Lunaモデルへの無制限の日常的なテキストチャット、ファイルアップロード、画像作成、音声、記憶などのツールが含まれますが、それぞれに個別の制限があります。広告がサポートされる可能性があります。",
-                    "pricing": [
-                        {
-                            "name": "monthly_fee",
-                            "unit": "month",
-                            "price": "0",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 2
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "chatgpt-pro-500",
@@ -4884,6 +4826,18 @@
                         }
                     ],
                     "missing_count": 1
+                },
+                {
+                    "id": "chatgpt-pro",
+                    "name": "ChatGPT Pro",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 }
             ],
             "features": [
@@ -7478,6 +7432,105 @@
                     "description": "接続されたアプリから更新できる共有のインタラクティブなページやプレゼンテーションのためのスペースです。",
                     "category": "Collaboration",
                     "missing_count": 0
+                },
+                {
+                    "id": "email-your-dot",
+                    "name": "Email your dot",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-15",
+                    "description": "Claim an email address for your dot and send it tasks from your inbox, forward a thread or attachment, or CC your dot on a conversation.",
+                    "category": "Integration",
+                    "missing_count": 0
+                },
+                {
+                    "id": "read-aloud-voices",
+                    "name": "Read Aloud",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-15",
+                    "description": "Improved voices in Read Aloud in ChatGPT.",
+                    "category": "Voice",
+                    "missing_count": 0
+                },
+                {
+                    "id": "unified-chat-work",
+                    "name": "Unified Chat and Work",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-14",
+                    "description": "Chat and Work are in one place. Separate Chat and Work tabs are removed.",
+                    "category": "Interface",
+                    "missing_count": 0
+                },
+                {
+                    "id": "skydive",
+                    "name": "Skydive in ChatGPT for Mac",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-14",
+                    "description": "Ask ChatGPT to show you how to do something on your Mac or do it for you.",
+                    "category": "Desktop",
+                    "missing_count": 0
+                },
+                {
+                    "id": "video-understanding",
+                    "name": "Video Understanding",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-11",
+                    "description": "Analyze uploaded videos and ask about what you see and hear.",
+                    "category": "Analysis",
+                    "missing_count": 0
+                },
+                {
+                    "id": "audio-understanding",
+                    "name": "Audio Understanding",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-11",
+                    "description": "Analyze uploaded audio files with GPT-6.3 Astra.",
+                    "category": "Analysis",
+                    "missing_count": 0
+                },
+                {
+                    "id": "chatgpt-voice-gpt-live",
+                    "name": "ChatGPT Voice",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-11",
+                    "description": "ChatGPT Voice now uses GPT-Live by default.",
+                    "category": "Voice",
+                    "missing_count": 0
+                },
+                {
+                    "id": "shop-chatgpt-images",
+                    "name": "Shop your ChatGPT Images Designs and Merchandise",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-10",
+                    "description": "Order custom gifts with designs you create using ChatGPT Images through partner Fourthwall.",
+                    "category": "Shopping",
+                    "missing_count": 0
+                },
+                {
+                    "id": "health-lab-results",
+                    "name": "Health in ChatGPT",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-09",
+                    "description": "Connect lab results from Labcorp and Quest Diagnostics to Health in ChatGPT and find healthcare/lab appointments.",
+                    "category": "Health",
+                    "missing_count": 0
                 }
             ],
             "limitations": [
@@ -9148,6 +9201,24 @@
                     "last_updated": "2026-11-28",
                     "description": "過度に好意的で従順な応答をする傾向があります（GPT-4oで2025年4月にロールバックされ、GPT-6で2026年10月に調整されました）。",
                     "missing_count": 0
+                },
+                {
+                    "id": "legacy-read-aloud-deprecation",
+                    "name": "Legacy Read Aloud Model Retirement",
+                    "status": "available",
+                    "last_updated": "2026-12-15",
+                    "description": "Legacy Read Aloud model will be retired on January 5, 2027.",
+                    "category": "Deprecation",
+                    "missing_count": 0
+                },
+                {
+                    "id": "advanced-standard-voice-retired",
+                    "name": "Advanced and Standard Voice Retired",
+                    "status": "available",
+                    "last_updated": "2026-12-11",
+                    "description": "Advanced and Standard Voice have been retired; ChatGPT Voice now uses GPT-Live by default.",
+                    "category": "Retirement",
+                    "missing_count": 0
                 }
             ],
             "notes": [
@@ -10286,9 +10357,9 @@
                     "missing_count": 1
                 }
             ],
-            "last_verified": "2026-11-29",
+            "last_verified": "2026-12-16",
             "status": "available",
-            "update_failed": true,
+            "update_failed": false,
             "api_pricing": [
                 {
                     "name": "GPT-6.2 Astra",
@@ -10385,32 +10456,12 @@
         },
         "gemini": {
             "name": "Gemini",
-            "updated_at": "2026-11-29",
+            "updated_at": "2026-12-16",
             "sources": [
                 {
-                    "name": "Gemini API Pricing (November 2026): Gemini 4 Argon, 3.8 Flash, Pro, and Flash-Lite Per-Token Costs | Morph",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxzXaP2mAKbQ3K0fdftYmTUNdKFY24DGW24vt4ukKkls1qEPJq0C2IkYxOaMR5OmBe6xv413jLKRSluAvclRbNhEOcPB5Um_h7H3CrSZX2MvD4Z4wTcqlJNxtbgdwZUNjISDFMag==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Gemini API Pricing 2026: Every Model and Cost Explained - Opslyft",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEkJ7YWMHE7V7S9LS7iYjT-YozmGzhZOjFa6fv4mPP6uOtDBUl9_iAxBoN6DjB3usOfp-I1LDW7JVWvf_Yqn4l48Tu0tOlpaioLxbS6pHtC8QNCZV4zofw65WQxYl4HvXuakyjWuUMfRHKdnT1Hx9kxniMimo=",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Gemini API Pricing 2026: Every Model + the Jan 1 Increase - Justin McKelvey",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7xndV2oWQiBS3KN4wN5EpI_Ntf3KKozSWozuDpQQQ3Jj282iRukqgFYz-mj_nRbHx5vjyPushnhsVm9wZJ48SKRbGIKrNMTDFBFKbwtM3xF_cRbnE-8UYpbkU4250F5sEZrXhTQnDq2KH6gg==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Vertex AI / Agent Platform Pricing (Nov 2026) - BetterClaw",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzYoo2i7WB3QR_dYo4p3Eh67_9_Nag2kfguq1Olb8spEhj3gLjWdIn4MzIsgA3kSyb1WjMCU8NQGbsM_07mZzF2FaAj31wM3O03wYPwnZ3AXKjplSRSjabpde5oITA6nsUzpluAv157-OyjhePMg8jH4HdoGechg==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Gemini Pricing 2026: AI Plus, Pro and Ultra Plans Compared - gravity.fast",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTw01p0pg1O5tDMTMMW0l24tFFrG5FFM3vNGmz7ySneClN2w30bgzdAvsxwlaSCval2SZbN0LNhBE5XPQBX7Qe_uZtKh93QtDkAKktoqH1-S9kIo1v47eU26TFkuD_mLxUdeqJmVA_29uXR718",
-                    "verified_at": "2026-11-28"
+                    "name": "Gemini Apps Release Notes",
+                    "url": "https://gemini.google/release-notes/",
+                    "verified_at": "2026-12-16"
                 }
             ],
             "models": [
@@ -12447,6 +12498,18 @@
                         "text"
                     ],
                     "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "hydrogen-4",
+                    "name": "Hydrogen 4",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-11-17",
+                    "last_updated": "2026-11-17",
+                    "description": "Model running Tasks in Gemini",
+                    "modalities": [],
+                    "api_available": null,
                     "missing_count": 0
                 }
             ],
@@ -19878,6 +19941,94 @@
                     "description": "Ultraプランで利用可能な高度な推論モードです。",
                     "category": "Reasoning",
                     "missing_count": 0
+                },
+                {
+                    "id": "computer-use-mac",
+                    "name": "Computer use in the Gemini app for Mac",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-15",
+                    "last_updated": "2026-12-15",
+                    "description": "Offload tedious, multi-step desktop chores in its own virtual display across local files, desktop apps, and the web in the Gemini app for Mac.",
+                    "category": "Desktop App",
+                    "missing_count": 0
+                },
+                {
+                    "id": "apple-apps-integration-mac",
+                    "name": "Connect Apple Mail, Notes, Reminders, Calendar, and Messages in the Gemini app for Mac",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-15",
+                    "last_updated": "2026-12-15",
+                    "description": "Connects directly to Apple Mail, Notes, Reminders, Calendar, and Messages to turn rough notes into plans and draft replies.",
+                    "category": "Desktop App",
+                    "missing_count": 0
+                },
+                {
+                    "id": "file-creation-workspace-mac",
+                    "name": "Create ready-to-use files across formats and work side by side in the Gemini app for Mac",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-15",
+                    "last_updated": "2026-12-15",
+                    "description": "Go straight from connected folders, CSVs, notes, and PDFs to finished docs, decks, spreadsheets, PDFs, and interactive web apps with a persistent tabbed workspace.",
+                    "category": "Desktop App",
+                    "missing_count": 0
+                },
+                {
+                    "id": "windows-app-features",
+                    "name": "Mini chat, connected local folders, and screen sharing in the Gemini app for Windows",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-15",
+                    "last_updated": "2026-12-15",
+                    "description": "Includes Mini chat (Alt+G), Window sharing, and Connected local folders in Task mode on Windows.",
+                    "category": "Desktop App",
+                    "missing_count": 0
+                },
+                {
+                    "id": "gemini-agent",
+                    "name": "Gemini agent",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-14",
+                    "last_updated": "2026-12-14",
+                    "description": "Personal, proactive, and powerful agent in one continuous conversation, working with Gmail and Calendar.",
+                    "category": "Agent",
+                    "missing_count": 0
+                },
+                {
+                    "id": "gemini-live-next-gen",
+                    "name": "Gemini Live (Next Generation)",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-14",
+                    "last_updated": "2026-12-14",
+                    "description": "Hand off a few to-dos at once while keeping talking, pointing the camera, or sharing the screen.",
+                    "category": "Voice / Live",
+                    "missing_count": 0
+                },
+                {
+                    "id": "tasks-in-gemini",
+                    "name": "Tasks in Gemini",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-11-17",
+                    "last_updated": "2026-11-17",
+                    "description": "Works on your behalf in the background to tackle multi-step projects and recurring routines.",
+                    "category": "Tasks",
+                    "missing_count": 0
+                },
+                {
+                    "id": "google-pay-in-tasks",
+                    "name": "Checkout with Google Pay in Tasks in Gemini",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-11-17",
+                    "last_updated": "2026-11-17",
+                    "description": "Watch for restocks and price drops, reorder everyday household staples, and complete purchases under direction using Google Pay.",
+                    "category": "Tasks / Payment",
+                    "missing_count": 0
                 }
             ],
             "limitations": [
@@ -22422,7 +22573,7 @@
                     "missing_count": 0
                 }
             ],
-            "last_verified": "2026-11-29",
+            "last_verified": "2026-12-16",
             "status": "available",
             "update_failed": false
         },
@@ -35991,7 +36142,7 @@
             "last_verified": "2026-12-01",
             "api_pricing": [],
             "status": "available",
-            "update_failed": false
+            "update_failed": true
         },
         "capcut": {
             "name": "CapCut",
