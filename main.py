@@ -49,7 +49,10 @@ from utils.logger import (
     log_error,
 )
 
-from utils.gemini_client import GeminiDailyQuotaExceeded
+from utils.gemini_client import (
+    GeminiDailyQuotaExceeded,
+    GeminiServiceUnavailable,
+)
 
 from utils.content_saver import save_generated_contents
 
@@ -239,6 +242,17 @@ def generate_and_send():
                 "対象サービスのAI知識DB更新が完了しました。"
             )
 
+        except GeminiServiceUnavailable as e:
+
+            log_error(
+                "Gemini APIで503が連続したため、今回の実行を停止します。"
+            )
+            send_error_notification(
+                "Gemini API 503連続エラー",
+                str(e),
+            )
+            return
+
         except GeminiDailyQuotaExceeded as e:
 
             daily_quota_exceeded = True
@@ -333,6 +347,17 @@ def generate_and_send():
                 "バックグラウンドAI知識DB更新が完了しました。"
             )
 
+        except GeminiServiceUnavailable as e:
+
+            log_error(
+                "Gemini APIで503が連続したため、記事生成を中止します。"
+            )
+            send_error_notification(
+                "Gemini API 503連続エラー（バックグラウンド更新）",
+                str(e),
+            )
+            return
+
         except GeminiDailyQuotaExceeded as e:
 
             log_warning(
@@ -394,6 +419,17 @@ def generate_and_send():
             knowledge,
             past_articles_text,
         )
+
+    except GeminiServiceUnavailable as e:
+
+        log_error(
+            "Gemini APIで503が連続したため、記事生成を中止します。"
+        )
+        send_error_notification(
+            "Gemini API 503連続エラー（記事生成）",
+            str(e),
+        )
+        return
 
     except GeminiDailyQuotaExceeded as e:
 
@@ -485,6 +521,19 @@ def generate_and_send():
             article,
         )
 
+    except GeminiServiceUnavailable as e:
+
+        log_warning(
+            "Gemini APIの503連続発生により、SNS投稿生成をスキップします。"
+        )
+        send_error_notification(
+            "Gemini API 503連続エラー（SNS投稿生成）",
+            str(e),
+        )
+        x_post = "※Gemini APIの503連続発生により、X投稿は生成できませんでした。"
+        threads_post = "※Gemini APIの503連続発生により、Threads投稿は生成できませんでした。"
+        instagram_post = "※Gemini APIの503連続発生により、Instagram投稿は生成できませんでした。"
+
     except GeminiDailyQuotaExceeded as e:
 
         log_warning(
@@ -545,6 +594,17 @@ def generate_and_send():
             client,
             article,
         )
+
+    except GeminiServiceUnavailable as e:
+
+        log_warning(
+            "Gemini APIの503連続発生により、動画台本生成をスキップします。"
+        )
+        send_error_notification(
+            "Gemini API 503連続エラー（動画台本生成）",
+            str(e),
+        )
+        video_30 = "※Gemini APIの503連続発生により、動画台本は生成できませんでした。"
 
     except GeminiDailyQuotaExceeded as e:
 
