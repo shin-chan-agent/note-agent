@@ -28957,7 +28957,7 @@
             ],
             "status": "available",
             "last_verified": "2026-11-24",
-            "update_failed": false,
+            "update_failed": true,
             "api_pricing": [
                 {
                     "id": "fable-5-1-api",
@@ -36146,32 +36146,12 @@
         },
         "capcut": {
             "name": "CapCut",
-            "updated_at": "2026-12-01",
+            "updated_at": "2026-12-16",
             "sources": [
                 {
-                    "name": "CapCut Standard vs Pro – Full Comparison Guide for Creators",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxurB-ZZotVRZUEs-UHQeAAC_-OCBpq0cA3Q1pa6sthnm2FIUQJVJkYS0eoSFVX-gNpPjKgrxAyJiMYOIbPmhdMcsK_M93Lr4bJ1oL2YzMXDt4Mtm02IC4dpJzJ-S_jeO96PkKve2NXUA4FSQIppZnsQ==",
-                    "verified_at": "2026-11-22"
-                },
-                {
-                    "name": "CapCut - Wikipedia",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFo9cwUjODM2J5bcsoy75g1vCtHuK_gEzbXtvEWO90gi3Xm3GQAJkYujUtWKEh0hcmf_zIl0kO6h1th_YtOtO_WP-G6IhyBvFdbel5wGPku23qVh8FSUuzX_JyhA6sgLA==",
-                    "verified_at": "2026-12-01"
-                },
-                {
-                    "name": "CapCut Pricing 2026: Plans and Real Cost per Video - Hooked.so",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHCgq5aBISS8XmQraOMHYs7zZ3JU228Q-nX8Qp8tUV-xzuVQ0wlwfcZItFT3p1pvi9iAvy1Rcgm6whSzRb69HgP1ILGGxRAlKXhXZnSP9j5cAuxwBJ91R1_-Zs2BjDdtY-ygneT-ESe",
-                    "verified_at": "2026-09-25"
-                },
-                {
-                    "name": "CapCut Privacy Policy",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvyECHeMnQu6ngUzt7d74etYKv0A3UhT8I-yjw7GqxRz8gbdBeYNq3_xvGwdvbKJvMhMqJtXcxWtCBlSXnBbcoG_LgTE7vcEmhmOQmoOtnYNAv6AQFA26yNYUeYVAAgykH3l8ZcGLXwLD9uZWQ8ioXfhAiGvR147m441ksw_4tJokvh27I8yIAHR1u-qaRHmgJK2PcCkb75m9D7v70FZI7dZUD-dMoK2xLR7nihCMjcIkD",
-                    "verified_at": "2024-08-30"
-                },
-                {
-                    "name": "CapCut: Features, Pricing & AI Video Review - The Rundown AI",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_eVwbJ_vAp1QSYHmdTKfZ6pZwISu1SBMOHEbXvCob9_Uksu6iMPDV5TqmRILJP3rhcoVNAZJvVdwRbHbBinOc_V_1gLhXSUgEJWsp_-UDbSCiXoqw2uJBEbmVMl8KL8YW",
-                    "verified_at": "2026-08-31"
+                    "name": "CapCut New Releases",
+                    "url": "https://www.capcut.com/resource/new-release",
+                    "verified_at": "2026-12-16"
                 }
             ],
             "models": [
@@ -38463,6 +38443,50 @@
                         "video"
                     ],
                     "api_available": false,
+                    "missing_count": 0
+                },
+                {
+                    "id": "chatgpt-5-video-generator",
+                    "name": "ChatGPT 5 Video Generator",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-02",
+                    "description": "ChatGPT 5 Video Generator and CapCut Web work together to turn your concepts into stunning videos in minutes.",
+                    "modalities": [
+                        "video"
+                    ],
+                    "api_available": null,
+                    "missing_count": 0
+                },
+                {
+                    "id": "seedream-5-0-pro",
+                    "name": "Seedream 5.0 Pro",
+                    "aliases": [
+                        "Seedream 5.0"
+                    ],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-11-12",
+                    "description": "Seedream 5.0 Pro in CapCut's AI Image Generator, supporting prompt control, campaign-ready visual concepts, Design Studio workflows, posters, banners, social visuals, and campaign concepts with strong",
+                    "modalities": [
+                        "image"
+                    ],
+                    "api_available": null,
+                    "missing_count": 0
+                },
+                {
+                    "id": "nano-banana-pro",
+                    "name": "Nano Banana Pro",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2025-11-24",
+                    "last_updated": "2025-11-27",
+                    "description": "Nano Banana Pro with 4K image generation and Gemini 3 Pro Image, featuring text rendering and search grounding.",
+                    "modalities": [
+                        "image"
+                    ],
+                    "api_available": null,
                     "missing_count": 0
                 }
             ],
@@ -41151,6 +41175,50 @@
                     "description": "アイデアをすぐに使えるデザインに変えます。",
                     "category": "Image Editing",
                     "missing_count": 0
+                },
+                {
+                    "id": "happywan-plugin",
+                    "name": "HappyWan Codex plugin",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Try HappyWan right in Codex with CapCut plugin.",
+                    "category": "plugin",
+                    "missing_count": 0
+                },
+                {
+                    "id": "capcut-web",
+                    "name": "CapCut Web",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Works with ChatGPT 5 Video Generator to turn concepts into stunning videos.",
+                    "category": "video generation",
+                    "missing_count": 0
+                },
+                {
+                    "id": "ai-image-generator",
+                    "name": "CapCut AI Image Generator",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Transforms text prompts into high-quality, realistic images with pro features and creative control.",
+                    "category": "image generation",
+                    "missing_count": 0
+                },
+                {
+                    "id": "design-studio",
+                    "name": "CapCut Design Studio",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Workflows for posters, banners, social visuals, and campaign concepts.",
+                    "category": "design",
+                    "missing_count": 0
                 }
             ],
             "limitations": [
@@ -42528,7 +42596,7 @@
                     "missing_count": 0
                 }
             ],
-            "last_verified": "2026-12-01",
+            "last_verified": "2026-12-16",
             "api_pricing": null,
             "status": "available",
             "update_failed": false
