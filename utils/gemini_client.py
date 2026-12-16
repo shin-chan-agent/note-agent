@@ -1,5 +1,4 @@
 import json
-import re
 import time
 
 from config import MAX_RETRY
@@ -130,71 +129,19 @@ def _log_api_error_diagnostics(error, *, model, config):
 
 def _is_daily_quota_error(error_text):
     """
-    エラー情報に日次制限を示す文字列が含まれるか判定する。
+    エラー情報に日次制限を示す明示的な文字列が含まれるか判定する。
 
-    PerDayなどの明示的な日次情報を優先する。
-    "You exceeded your current quota"だけの場合は、
-    短いretryDelayや分・秒単位の制限情報がなければ
-    日次クォータ超過として扱う。
+    "You exceeded your current quota" やHTTP 429だけでは、
+    日次制限・RPM・TPMを区別できないため日次扱いしない。
+    日次を示すquota metric等が確認できた場合だけTrueを返す。
     """
 
     normalized = error_text.lower()
 
-    if any(
+    return any(
         marker.lower() in normalized
         for marker in DAILY_QUOTA_ERRORS
-    ):
-        return True
-
-    generic_quota_message = (
-        "you exceeded your current quota"
-        in normalized
     )
-
-    if not generic_quota_message:
-        return False
-
-    # 分・秒単位の制限であることが明示されている場合は、
-    # 日次クォータではなく一時的な制限としてリトライする。
-    short_window_markers = (
-        "perminute",
-        "per_minute",
-        "per minute",
-        "persecond",
-        "per_second",
-        "per second",
-        "requestsperminute",
-        "requests_per_minute",
-    )
-
-    if any(
-        marker in normalized
-        for marker in short_window_markers
-    ):
-        return False
-
-    # retryDelay / retry in が1時間未満なら一時的な制限とみなす。
-    retry_match = re.search(
-        r"(?:retry\s*(?:in|after)|retrydelay[^0-9]{0,12})"
-        r"\s*(\d+(?:\.\d+)?)\s*"
-        r"(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)",
-        normalized,
-    )
-
-    if retry_match:
-        amount = float(retry_match.group(1))
-        unit = retry_match.group(2)
-
-        if unit.startswith("s"):
-            retry_seconds = amount
-        elif unit.startswith("m"):
-            retry_seconds = amount * 60
-        else:
-            retry_seconds = amount * 3600
-
-        return retry_seconds >= 3600
-
-    return True
 
 
 def _is_retryable_error(error_text):
