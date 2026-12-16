@@ -44,6 +44,7 @@ AI_SERVICES = {
         "official_sources": [
             {"name": "ChatGPT Release Notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
             {"name": "OpenAI API Pricing", "url": "https://platform.openai.com/pricing/"},
+            {"name": "OpenAI API Platform", "url": "https://openai.com/api/"},
         ],
     },
 
@@ -52,6 +53,7 @@ AI_SERVICES = {
         "enabled": True,
         "official_domains": [
             "ai.google.dev",
+            "aistudio.google.com",
             "gemini.google",
             "cloud.google.com",
             "deepmind.google",
@@ -144,8 +146,21 @@ AI_SERVICES = {
             "canva.dev",
         ],
         "official_sources": [
-            {"name": "Canva Product Newsroom", "url": "https://www.canva.com/newsroom/news/?category=product"},
-            {"name": "Canva Pricing", "url": "https://www.canva.com/pricing/"},
+            {
+                "name": "Canva Product Newsroom",
+                "url": "https://www.canva.com/newsroom/news/?category=product",
+                "fallback_urls": [
+                    "https://www.canva.com/ja_jp/newsroom/news/",
+                    "https://www.canva.com/newsroom/news/",
+                ],
+            },
+            {
+                "name": "Canva Pricing",
+                "url": "https://www.canva.com/pricing/",
+                "fallback_urls": [
+                    "https://www.canva.com/pricing/?region=japan",
+                ],
+            },
         ],
     },
 
