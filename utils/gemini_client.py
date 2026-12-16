@@ -12,6 +12,20 @@ class GeminiDailyQuotaExceeded(Exception):
     pass
 
 
+class GeminiServiceUnavailable(Exception):
+    """503が規定回数続いたため、今回の実行中はGemini APIを停止した状態。"""
+    pass
+
+
+# 503が連続した場合、同じPythonプロセス内の後続処理からAPIを呼ばない。
+_gemini_service_unavailable = False
+_gemini_service_unavailable_reason = None
+
+
+def is_gemini_service_unavailable():
+    return _gemini_service_unavailable
+
+
 RETRY_ERRORS = (
     "429",
     "RESOURCE_EXHAUSTED",
@@ -179,6 +193,15 @@ def call_gemini(
     制限の可能性があるため、通常のリトライ対象として扱う。
     """
 
+    global _gemini_service_unavailable
+    global _gemini_service_unavailable_reason
+
+    if _gemini_service_unavailable:
+        raise GeminiServiceUnavailable(
+            _gemini_service_unavailable_reason
+            or "Gemini APIは503連続発生により今回の実行中は停止しています。"
+        )
+
     if max_retry < 1:
         raise ValueError(
             "max_retryは1以上に設定してください。"
@@ -234,6 +257,43 @@ def call_gemini(
                 )
 
                 raise GeminiDailyQuotaExceeded(error) from e
+
+            # --------------------------------
+            # 503 UNAVAILABLE
+            # --------------------------------
+
+            normalized_error = error.lower()
+            is_503_error = (
+                "503" in normalized_error
+                or "unavailable" in normalized_error
+            )
+
+            if is_503_error:
+                if attempt == max_retry - 1:
+                    _gemini_service_unavailable = True
+                    _gemini_service_unavailable_reason = (
+                        f"Gemini APIで503 UNAVAILABLEが{max_retry}回続いたため、"
+                        "今回のGitHub Actions実行中はGemini APIの呼び出しを停止しました。"
+                        f" 最終エラー: {error}"
+                    )
+                    log_warning(
+                        "Gemini APIの503が規定回数続きました。"
+                        "今回の実行中は以後のGemini API呼び出しを停止します。"
+                    )
+                    raise GeminiServiceUnavailable(
+                        _gemini_service_unavailable_reason
+                    ) from e
+
+                retry_wait = 30 if attempt == 0 else 60
+                log_warning(
+                    f"Gemini API 503リトライ "
+                    f"({attempt + 1}/{max_retry}) : {error}"
+                )
+                log_warning(
+                    f"503の一時的な高負荷を考慮し、{retry_wait}秒待機します..."
+                )
+                time.sleep(retry_wait)
+                continue
 
             # --------------------------------
             # リトライ対象か判定
