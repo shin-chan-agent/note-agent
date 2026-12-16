@@ -1,3 +1,4 @@
+import json
 import re
 import time
 
@@ -63,6 +64,68 @@ def _get_error_text(error):
             parts.append(str(value))
 
     return " ".join(parts)
+
+
+def _safe_diagnostic_value(value):
+    """
+    APIエラーの診断情報をログ出力用の文字列へ変換する。
+    SDKオブジェクトやprotobufなども安全に文字列化する。
+    """
+
+    if value is None:
+        return "なし"
+
+    if isinstance(value, (dict, list, tuple)):
+        try:
+            return json.dumps(
+                value,
+                ensure_ascii=False,
+                default=str,
+            )
+        except Exception:
+            pass
+
+    return str(value)
+
+
+def _log_api_error_diagnostics(error, *, model, config):
+    """
+    429 / RESOURCE_EXHAUSTED発生時の詳細を記録する。
+    プロンプト本文やAPIキーなどの認証情報は記録しない。
+    """
+
+    error_text = _get_error_text(error)
+    normalized = error_text.lower()
+
+    if "429" not in normalized and "resource_exhausted" not in normalized:
+        return
+
+    details = getattr(error, "details", None)
+    response = getattr(error, "response", None)
+
+    # Search groundingの利用有無を確認する。
+    tools = getattr(config, "tools", None) if config is not None else None
+    google_search_enabled = False
+
+    if tools:
+        for tool in tools:
+            if getattr(tool, "google_search", None) is not None:
+                google_search_enabled = True
+                break
+
+    diagnostic_parts = [
+        "Gemini API 429診断情報",
+        f"model={model}",
+        f"exception_type={type(error).__name__}",
+        f"code={_safe_diagnostic_value(getattr(error, 'code', None))}",
+        f"status={_safe_diagnostic_value(getattr(error, 'status', None))}",
+        f"google_search_enabled={google_search_enabled}",
+        f"quota_details={_safe_diagnostic_value(details)}",
+        f"response_details={_safe_diagnostic_value(response)}",
+        f"error_message={str(error)}",
+    ]
+
+    log_warning("\n".join(diagnostic_parts))
 
 
 def _is_daily_quota_error(error_text):
@@ -203,6 +266,14 @@ def call_gemini(
         except Exception as e:
 
             error = _get_error_text(e)
+
+            # 429の詳細を記録し、日次・分単位・Search grounding等を
+            # 次回のログから判別できるようにする。
+            _log_api_error_diagnostics(
+                e,
+                model=model,
+                config=config,
+            )
 
             # --------------------------------
             # 日次クォータ超過
