@@ -71,19 +71,11 @@ def extract_latest_result(text):
     return match.group(1).upper() if match else None
 
 
-def extract_improvements(text):
-    """
-    【必須】の改善指示だけを抽出する。
-
-    【推奨】は品質基準未達の必須修正ではないため、
-    リライト指示には含めない。
-    """
-
-    if not isinstance(text, str):
-        return ""
+def _extract_improvement_section(text, heading):
+    """指定された改善セクションを抽出する。"""
 
     match = re.search(
-        r"【必須】\s*(.*?)(?=【推奨】|$)",
+        rf"【{heading}】\s*(.*?)(?=【(?:必須|推奨)】|$)",
         text,
         re.DOTALL,
     )
@@ -91,23 +83,33 @@ def extract_improvements(text):
     if not match:
         return ""
 
-    improvements = match.group(1).strip()
+    section = match.group(1).strip()
+    normalized = re.sub(r"[\s。．.!！]+", "", section)
 
-    normalized = re.sub(
-        r"[\s。．.!！]+",
-        "",
-        improvements,
-    )
-
-    if normalized in (
-        "",
-        "なし",
-        "改善点なし",
-        "該当なし",
-    ):
+    if normalized in ("", "なし", "改善点なし", "該当なし"):
         return ""
 
-    return improvements
+    return section
+
+
+def extract_improvements(text):
+    """必須・推奨の両方を抽出し、リライト指示として返す。"""
+
+    if not isinstance(text, str):
+        return ""
+
+    required = _extract_improvement_section(text, "必須")
+    recommended = _extract_improvement_section(text, "推奨")
+
+    sections = []
+
+    if required:
+        sections.append(f"【必須改善】\n{required}")
+
+    if recommended:
+        sections.append(f"【推奨改善】\n{recommended}")
+
+    return "\n\n".join(sections)
 
 
 def parse_evaluation(text):
