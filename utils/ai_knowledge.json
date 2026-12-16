@@ -42607,33 +42607,13 @@
         "copilot": {
             "name": "Microsoft Copilot",
             "status": "available",
-            "last_verified": "2026-11-26",
-            "updated_at": "2026-11-26",
+            "last_verified": "2026-12-17",
+            "updated_at": "2026-12-17",
             "sources": [
                 {
-                    "name": "Microsoft Copilot Versions: Pricing, Use Cases and More - Heartland Business Systems",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXZEIuQL48WMFNhxFFGRoz0ImpkVaflqKK2sCW_d5nZZ1TBntUo7ipl52QS8rV7-evRluo4Y-_h7VJ_qwAeoz1kk8tKLSanWcZVzDGczIfH61sXeMBKBrZ95v7qDViLJMFjskXAzqTsAS67KDV",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Microsoft Copilot Pro vs. Copilot 2025 Guide: Pricing and Features - CDW",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZlBRfveZ3wC_-BSJ4jPwCwvxG1erOziO8yvkt4ONoI2-neeqGdY8LiZ7lIsbPRU86ndn5JA6Tx5gq-HU0BtavBrenglXUXHn9rxb4oUMfpqhYeuac8uAzVWfmhh4LQo3o261DfPsAoRQUZo9NKdRqVh6ioVtYGi7YMKFYs5uTuZsDH7ltc2INQXE--ybn0QqVA7ZA",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Microsoft Copilot Pricing Guide – Free vs Paid - ESPC.tech",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI7rjnV05S9V9HeOXeN-9nbfPjADtv1idlxH-6H0iercFdzy0AwhRKc8R7iKGCAcsRS0FvwS-Kss9IKKrQMEDSNFn4HuyG1PclEKLWRJs6X1fpYrNEdnHViP52g9MQwgbhg_2Q6_e50RNgQbqEKOlspuCFyUfqNgiosIAaTFnqlnw5cYOsQGk=",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Is Copilot AI Free in 2026? Free vs Paid Explained | Sally",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-ARZFcvpPu2utV9vq-e7NMBg76ylDe_JDKZBBeuZ_zPPD2oig_Y6SvZDk6v2wU6EK4dtkjBgLI9-Y9iGg2hpiEjTK_WYIFJHiTS8NzZoQkf8Awd_T-oUvIo8ZaNEleLgJZbu98Kk=",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Microsoft 365 Copilot Free vs Paid: What's the Difference and Is It Worth It? - Woodstock IT",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHxWJxwr44Q47TYK_d9k9lptMFDwSaAiY5BAA4UqQyhBKEbIAPnxycM0JhUn1DVaI-yhppLeF5Iq7svRBQWFQ3gRRM-9B62jyqBY6AU95k7sKUfJZPffVW13UvgaLcoueQwFT5WI4IZngxWIw6Ra90N2RSF5roiZJaLLaRBteJTq0EVmQUwLZfJfXm_yEDCAESo2lXmHgklgKZj",
-                    "verified_at": "2026-11-26"
+                    "name": "Microsoft 365 Copilot Release Notes",
+                    "url": "https://learn.microsoft.com/en-us/copilot/improve/release-notes",
+                    "verified_at": "2026-12-17"
                 }
             ],
             "models": [
@@ -45092,6 +45072,30 @@
                         }
                     ],
                     "missing_count": 0
+                },
+                {
+                    "id": "basic-plan",
+                    "name": "Basic Plan",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "Microsoft 365 Copilot plan that includes access to features such as the Project Manager agent PMA status report.",
+                    "pricing": [],
+                    "missing_count": 0
+                },
+                {
+                    "id": "premium-plan",
+                    "name": "Premium Plan",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "Microsoft 365 Copilot plan associated with premium experience features.",
+                    "pricing": [],
+                    "missing_count": 0
                 }
             ],
             "api_pricing": [
@@ -46819,6 +46823,61 @@
                     "last_updated": "null",
                     "description": "AIを活用して組織のセキュリティを支援する機能。Microsoft Sentinel、Microsoft Defender XDR、Microsoft Intuneなどに組み込まれます。",
                     "category": "Security",
+                    "missing_count": 0
+                },
+                {
+                    "id": "servicenow-connector-url-edit",
+                    "name": "Edit capability for URL property for ServiceNow connectors",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Admins can edit existing ServiceNow connector connections and define default URLs without creating a new connection.",
+                    "category": "Admin Center",
+                    "missing_count": 0
+                },
+                {
+                    "id": "servicenow-tickets-connector-permissions-edit",
+                    "name": "Edit capability for defining permissions in ServiceNow Tickets Connector",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Admins can edit existing ServiceNow Tickets Connector connections to define role-based permissions for selected tables used for ingestion.",
+                    "category": "Admin Center",
+                    "missing_count": 0
+                },
+                {
+                    "id": "data-quality-report-profile-data",
+                    "name": "Data Quality Report for Microsoft 365 Profile Data",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "A new report providing visibility into the completeness and quality of people attributes available in Microsoft 365 through Microsoft 365 Organizational Data Service.",
+                    "category": "Admin Center",
+                    "missing_count": 0
+                },
+                {
+                    "id": "pma-status-report-basic-plans",
+                    "name": "PMA status report for basic plans",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Project Manager agent feature that automates the creation of status reports for plans, now available to basic plan users.",
+                    "category": "Project Manager agent",
+                    "missing_count": 0
+                },
+                {
+                    "id": "researcher-output-formats",
+                    "name": "Researcher Output Formats",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "The Researcher Agent in Microsoft 365 Copilot supports exporting generated reports to PowerPoint, PDF, Infographic, or Audio Overview formats, alongside updated UX for Word and Pages outputs.",
+                    "category": "Researcher Agent",
                     "missing_count": 0
                 }
             ],
