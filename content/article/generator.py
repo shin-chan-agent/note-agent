@@ -213,6 +213,8 @@ def generate_article(
             # リライト
             # ========================================
 
+            rewrite_attempts = 0
+
             for rewrite in range(MAX_REWRITE):
 
                 if (
@@ -237,10 +239,18 @@ def generate_article(
                 rewrite_prompt = result["improvements"]
 
                 if not rewrite_prompt.strip():
-                    log_info(
-                        "必須の改善指示がないためリライトを終了します。"
+                    # スコアや判定が基準未達なのに改善指示が空の場合は、
+                    # 評価結果を根拠に該当箇所だけを最小限修正する。
+                    rewrite_prompt = (
+                        "【評価結果】\n"
+                        f"{evaluation}\n\n"
+                        "【修正指示】\n"
+                        "評価結果で基準未達となっている項目を確認し、"
+                        "根拠のある問題だけを記事の該当箇所で最小限修正してください。"
+                        "問題がない箇所は変更しないでください。"
                     )
-                    break
+
+                rewrite_attempts += 1
 
                 article = rewrite_article(
                     client,
@@ -317,7 +327,7 @@ def generate_article(
                     and latest_result == "OK"
                 ):
                     log_info(
-                        "改善点がないためリライトを終了します。"
+                        "再評価で追加の改善指示がなく、重複・最新情報にも問題がないためリライトを終了します。"
                     )
                     break
 
@@ -338,14 +348,24 @@ def generate_article(
             # ========================================
 
             if score < MIN_SCORE:
-                log_warning(
-                    "最大回数リライトしましたが品質基準に届きませんでした。"
-                )
+                if rewrite_attempts >= MAX_REWRITE:
+                    log_warning(
+                        f"リライトを最大{MAX_REWRITE}回実行しましたが、品質基準に届きませんでした。"
+                    )
+                else:
+                    log_warning(
+                        f"品質基準未達のためリライトを終了しました（実行回数: {rewrite_attempts}回）。"
+                    )
 
             if seo_score < MIN_SEO_SCORE:
-                log_warning(
-                    "最大回数リライトしましたがSEO基準に届きませんでした。"
-                )
+                if rewrite_attempts >= MAX_REWRITE:
+                    log_warning(
+                        f"リライトを最大{MAX_REWRITE}回実行しましたが、SEO基準に届きませんでした。"
+                    )
+                else:
+                    log_warning(
+                        f"SEO基準未達のためリライトを終了しました（実行回数: {rewrite_attempts}回）。"
+                    )
 
             if duplicate_result != "OK":
                 log_warning(
