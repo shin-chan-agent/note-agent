@@ -634,6 +634,11 @@ def merge_service(
 
     data = load_knowledge()
 
+    inventory_complete = service_data.pop(
+        "_inventory_complete",
+        True,
+    )
+
     # ========================================
     # 新規サービス
     # ========================================
@@ -707,18 +712,14 @@ def merge_service(
     # 今回取得できなかった項目を確認
     # ========================================
 
-    for section in LIST_FIELDS:
-
-        mark_missing_items(
-            current.get(
-                section,
-                [],
-            ),
-            service_data.get(
-                section,
-                [],
-            ),
-        )
+    # 公式リリースノート等は全モデル・全機能を網羅しないため、
+    # 部分取得の場合は未掲載項目を提供終了扱いにしない。
+    if inventory_complete:
+        for section in LIST_FIELDS:
+            mark_missing_items(
+                current.get(section, []),
+                service_data.get(section, []),
+            )
 
     # ========================================
     # 更新成功
