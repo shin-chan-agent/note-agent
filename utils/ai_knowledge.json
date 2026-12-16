@@ -22579,64 +22579,46 @@
         },
         "claude": {
             "name": "Claude",
-            "updated_at": "2026-11-24",
+            "updated_at": "2026-12-17",
             "sources": [
                 {
-                    "name": "Claude (AI) - Wikipedia",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELUkMW1dcIHRiI43RXFgdLumuqRzVzMJNzZqiDBa9LkfWwF-Fd15zhAf3NESqrTABScLS--ybKQUoC4m0fb3acYwZYIPJ-jcVdADA6eARvGOy2Q7Harae9UdoOBS_jFcA5uwSS",
-                    "verified_at": "2026-11-24"
+                    "name": "Claude Changelog",
+                    "url": "https://claude.com/ja/changelog",
+                    "verified_at": "2026-12-17"
                 },
                 {
-                    "name": "Claude API Pricing (November 2026): $0.10–$50 per 1M Tokens | BenchLM.ai",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYjNfb20SDwGGiYfYxze0y88isVMV2WqQWYmDuYWPQclhI1IKUU7uZN9E8M9F4OhY4Z0ejfgUsWfiozHbdp--x0IoVQ8Vj2JLJQ1XoPbXMmATUX3OfF_Mnf_E47n0yLp7wIpg=",
-                    "verified_at": "2026-11-23"
+                    "name": "Claude Model Deprecations",
+                    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+                    "verified_at": "2026-12-17"
                 },
                 {
-                    "name": "Claude Pricing in 2026: Plans, API Costs, and Is It Worth It? - GEO Toolbox",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEMWs3fhzB9iFXNLYObUc4GaUZFcQEJFj6YOWv54oRz_8uOp7uPVilpeBLlX8INMh5Mf9kDISFRk3hSuKT8IgNjGEXwyb15tP-EgoqRq98dQG4UcW7zkV_Pn2cboIon266M__O",
-                    "verified_at": "2026-11-18"
-                },
-                {
-                    "name": "Claude Pricing Explained: Free, Pro, Max, and Ultra Plans Compared | MindStudio",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_WJfCY4fZ34IO0qPiukKr3qhOidIrUDfKd5bj0ZglqlP9kxA6TTmLr_I0aqgvBmg_lITI-acqjgpIL_yov3hvf8fVk4ykgqf86IhXBIN_djzk7vN6FZGkP7XlKDH97UxxV7ia8XDydU82F20cChay8WAxqeoFNVc=",
-                    "verified_at": "2026-10-31"
-                },
-                {
-                    "name": "Claude Code Pricing 2026: Plans, Limits, Parallel Agent Cost - CodeAgentSwarm",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhNXRwvDH7j1BVYZOYDlKvZoEMEozQvZrEFUCpN87v8-swgoU5atRND2lL2dut5EhPkEFR-WhY-6XuwVBGbfOq37S0j_wsvUbdmZXxL1bHUsJbDXvF368Q7979LfKeqpehvICrDJnmdhiH9Lqez2Asc-H13Z5F67a_FBeni9PMxhU=",
-                    "verified_at": "2026-10-31"
+                    "name": "Claude API Pricing",
+                    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "verified_at": "2026-12-17"
                 }
             ],
             "models": [
                 {
                     "id": "claude-fable-5",
                     "name": "Claude Fable 5",
-                    "aliases": [
-                        "Fable 5"
-                    ],
-                    "status": "discontinued",
-                    "effective_date": "null",
-                    "last_updated": "2026-09-27",
-                    "description": "Older model, accessible for existing integrations. New work should move to Fable 5.1.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 2
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-opus-5",
                     "name": "Claude Opus 5",
                     "aliases": [],
-                    "status": "deprecated",
-                    "effective_date": "2026-07-24",
-                    "last_updated": "2026-07-24",
-                    "description": "Superseded by Opus 5.5. A strong model for complex coding that requires careful judgment, agents, tool use, and enterprise work. It has a 1M token context and 128K max output.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -22645,13 +22627,10 @@
                     "name": "Claude Sonnet 5",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-06",
-                    "last_updated": "2026-06",
-                    "description": "A faster, lower-cost alternative to Opus for bug fixes, documents, slides, and spreadsheets. Best for fast, cost-efficient agentic workflows and everyday knowledge work. Has a 1M token context window ",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -22673,36 +22652,26 @@
                 {
                     "id": "claude-opus-4-8",
                     "name": "Claude Opus 4.8",
-                    "aliases": [
-                        "claude-opus-4-8"
-                    ],
-                    "status": "discontinued",
-                    "effective_date": "2026-05-28",
-                    "last_updated": "2026-05-28",
-                    "description": "Legacy model, still runs but not recommended to build on. Included 1M context window at standard pricing. Introduced adaptive thinking, effort controls (low/high/xhigh/max), and Fast Mode.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 4
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-sonnet-4-6",
                     "name": "Claude Sonnet 4.6",
-                    "aliases": [
-                        "claude-sonnet-4-6"
-                    ],
-                    "status": "discontinued",
+                    "aliases": [],
+                    "status": "available",
                     "effective_date": null,
                     "last_updated": null,
-                    "description": "Legacy model, still runs but not recommended to build on. Included 1M context window at standard pricing.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 4
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-haiku-3-5",
@@ -22737,54 +22706,37 @@
                     "id": "claude-mythos-5",
                     "name": "Claude Mythos 5",
                     "aliases": [],
-                    "status": "discontinued",
-                    "effective_date": "2026-06-09",
-                    "last_updated": "2026-08-29",
-                    "description": "Shares Claude Fable 5's capabilities without the safety classifiers. Available in limited release through Project Glasswing.",
-                    "modalities": [
-                        "text_input",
-                        "image_input",
-                        "text_output",
-                        "multilingual",
-                        "vision",
-                        "tool_use"
-                    ],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 9
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-opus-4-7",
                     "name": "Claude Opus 4.7",
-                    "aliases": [
-                        "claude-opus-4-7"
-                    ],
-                    "status": "discontinued",
-                    "effective_date": "2026-04-16",
-                    "last_updated": "2026-04-16",
-                    "description": "Legacy model. Included 1M context window at standard pricing.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 4
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-opus-4-6",
                     "name": "Claude Opus 4.6",
-                    "aliases": [
-                        "claude-opus-4-6"
-                    ],
-                    "status": "discontinued",
+                    "aliases": [],
+                    "status": "available",
                     "effective_date": null,
                     "last_updated": null,
-                    "description": "Legacy model.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 4
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-opus-4-5",
@@ -23015,32 +22967,24 @@
                 {
                     "id": "claude-haiku-4-5-20251001",
                     "name": "Claude Haiku 4.5",
-                    "aliases": [
-                        "Haiku 4.5"
-                    ],
-                    "status": "discontinued",
-                    "effective_date": "null",
-                    "last_updated": "2026-10-29",
-                    "description": "Predecessor to Haiku 5.5, still sold but Haiku 5.5 offers better pricing for its intelligence category.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
-                    "missing_count": 2
+                    "missing_count": 0
                 },
                 {
                     "id": "claude-fable-5-1",
                     "name": "Claude Fable 5.1",
                     "aliases": [],
-                    "status": "deprecated",
-                    "effective_date": "2026-09-01",
-                    "last_updated": "2026-09-01",
-                    "description": "Superseded by Fable 5.2. A Mythos-class model that was formerly the most capable publicly available Claude model, good for demanding reasoning, long-horizon agents, and cases where Opus 5 at high effo",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23063,13 +23007,10 @@
                     "name": "Claude Opus 5.5",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-09-22",
-                    "last_updated": "2026-09-22",
-                    "description": "The recommended starting point for most API workloads, strong across agentic coding, tool use, and enterprise work. It has a 1M token context window and 128K max output. Knowledge cutoff is June 2026.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "For long-running agentic coding and knowledge work",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23111,13 +23052,10 @@
                     "name": "Claude Sonnet 5.5",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-09-28",
-                    "last_updated": "2026-09-28",
-                    "description": "Best for everyday coding, polished documents, and fast iteration. It offers a balance of speed and intelligence with a 1M token context window and 128K max output. Knowledge cutoff is June 2026.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "The best combination of speed and intelligence",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23138,13 +23076,10 @@
                     "name": "Claude Haiku 5.5",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-07",
-                    "last_updated": "2026-10-07",
-                    "description": "Fastest and cheapest tier for classification, extraction, routing, and high-volume simple tasks. Has a 1M token context window. Knowledge cutoff is June 2026.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "For high-volume, latency-sensitive tasks such as classification, extraction, and routing",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23383,13 +23318,10 @@
                     "name": "Claude Fable 5.2",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-11-12",
-                    "last_updated": "2026-11-12",
-                    "description": "Anthropic's most capable publicly available model, best for demanding reasoning, in-depth research, and long-running coding projects. Combines advanced coding and research with document, spreadsheet, ",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "For demanding reasoning and long-horizon agentic work",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23398,13 +23330,10 @@
                     "name": "Claude Mythos 5.2",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-11-12",
-                    "last_updated": "2026-11-12",
-                    "description": "The same model as Fable 5.2, but only available to organizations verified through programs like Anthropic's Cyber Verification Program. Best for vetted high-trust workflows.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23413,13 +23342,10 @@
                     "name": "Claude Mythos 5.1",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-09-01",
-                    "last_updated": "2026-09-01",
-                    "description": "A restricted model, same as Fable 5.1 with more permissive safeguards, available only through trusted access and Project Glasswing.",
-                    "modalities": [
-                        "text",
-                        "image"
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 },
@@ -23434,6 +23360,118 @@
                     "modalities": [
                         "text"
                     ],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-mythos-preview",
+                    "name": "Claude Mythos Preview",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-opus-4-5-20251101",
+                    "name": "Claude Opus 4.5",
+                    "aliases": [
+                        "claude-opus-4-5"
+                    ],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-opus-4-1-20250805",
+                    "name": "Claude Opus 4.1",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-opus-4-20250514",
+                    "name": "Claude Opus 4",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-sonnet-4-5-20250929",
+                    "name": "Claude Sonnet 4.5",
+                    "aliases": [
+                        "claude-sonnet-4-5"
+                    ],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-sonnet-4-20250514",
+                    "name": "Claude Sonnet 4",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-3-7-sonnet-20250219",
+                    "name": "Claude Sonnet 3.7",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-3-5-haiku-20241022",
+                    "name": "Claude Haiku 3.5",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
+                    "api_available": true,
+                    "missing_count": 0
+                },
+                {
+                    "id": "claude-3-haiku-20240307",
+                    "name": "Claude Haiku 3",
+                    "aliases": [],
+                    "status": "deprecated",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "modalities": [],
                     "api_available": true,
                     "missing_count": 0
                 }
@@ -23464,46 +23502,23 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-11-10",
-                    "billing": "monthly / annually",
-                    "description": "Entry paid tier with more usage than Free, access to Claude Code, and more models.",
-                    "pricing": [
-                        {
-                            "name": "Monthly",
-                            "unit": "month",
-                            "price": "20",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Annually",
-                            "unit": "month",
-                            "price": "17",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "max",
                     "name": "Max",
-                    "aliases": [
-                        "Max 5x",
-                        "Max 100"
-                    ],
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-30",
-                    "last_updated": "2026-11-10",
-                    "billing": "monthly",
-                    "description": "Offers 5 times Pro's weekly usage, suitable for regular Claude Code users or heavier day-to-day work. Includes monthly API credits.",
-                    "pricing": [
-                        {
-                            "name": "Monthly",
-                            "unit": "month",
-                            "price": "100",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "team-enterprise",
@@ -23612,23 +23627,10 @@
                     "status": "available",
                     "effective_date": null,
                     "last_updated": null,
-                    "billing": "annually (per seat) + usage at API rates",
-                    "description": "Designed for organizations requiring advanced security, privacy, compliance features (e.g., SCIM, audit logs, BAA), and custom deployments. Minimum 20 seats.",
-                    "pricing": [
-                        {
-                            "name": "Seat Fee (Annually)",
-                            "unit": "month",
-                            "price": "20",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Usage",
-                            "unit": "token",
-                            "price": "API rates",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "api-pay-as-you-go",
@@ -24451,36 +24453,11 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-11-10",
-                    "billing": "monthly / annually (per seat)",
-                    "description": "For small businesses and teams, offering shared workspace, admin controls, and SSO. Two seat types: Standard and Premium. Includes Claude Code and monthly API credits.",
-                    "pricing": [
-                        {
-                            "name": "Standard Seat (Monthly)",
-                            "unit": "month",
-                            "price": "25",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Standard Seat (Annually)",
-                            "unit": "month",
-                            "price": "20",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Premium Seat (Monthly)",
-                            "unit": "month",
-                            "price": "125",
-                            "currency": "USD"
-                        },
-                        {
-                            "name": "Premium Seat (Annually)",
-                            "unit": "month",
-                            "price": "100",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "api-claude-fable-5-1",
@@ -24926,24 +24903,14 @@
                 {
                     "id": "ultra",
                     "name": "Ultra",
-                    "aliases": [
-                        "Max 20x",
-                        "Max 200"
-                    ],
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-30",
-                    "last_updated": "2026-11-10",
-                    "billing": "monthly",
-                    "description": "Offers 10 times Pro's weekly usage and no 5-hour session limit for verified accounts. Includes monthly API credits.",
-                    "pricing": [
-                        {
-                            "name": "Monthly",
-                            "unit": "month",
-                            "price": "200",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "api",
@@ -25699,44 +25666,36 @@
                 },
                 {
                     "id": "projects",
-                    "name": "Projects",
-                    "aliases": [
-                        "Workspaces"
-                    ],
-                    "status": "available",
-                    "effective_date": null,
-                    "last_updated": "2026-11-01",
-                    "description": "Workspaces with shared files, project instructions, and chats. Free plan is limited to 5 projects; unlimited on paid plans. Enables persistent context for research or planning.",
-                    "category": "Collaboration",
-                    "missing_count": 1
-                },
-                {
-                    "id": "memory",
-                    "name": "Memory",
-                    "aliases": [
-                        "Conversational Memory"
-                    ],
+                    "name": "プロジェクト",
+                    "aliases": [],
                     "status": "available",
                     "effective_date": null,
                     "last_updated": null,
-                    "description": "Claude remembers topics across conversations. On by default for Free, Pro, and Max plans; controlled by organization on Team and Enterprise.",
-                    "category": "Core Functionality",
-                    "missing_count": 1
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
+                },
+                {
+                    "id": "memory",
+                    "name": "メモリ",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "artifacts",
                     "name": "Artifacts",
-                    "aliases": [
-                        "Documents",
-                        "Decks",
-                        "Designs"
-                    ],
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2024-06-01",
-                    "last_updated": "2026-11-01",
-                    "description": "Generate and interact with documents, slide decks, designs, charts, and interactive tools in a dedicated panel. Can publish public links on Free, Pro, Max; sharing stays within organization on Team an",
-                    "category": "Content Creation",
-                    "missing_count": 1
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "deep-research-extended-thinking",
@@ -25829,16 +25788,14 @@
                 },
                 {
                     "id": "web-search",
-                    "name": "Web Search",
-                    "aliases": [
-                        "Internet Access"
-                    ],
+                    "name": "ウェブ検索",
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2025-02-01",
+                    "effective_date": null,
                     "last_updated": null,
-                    "description": "Ability to search the web for information. Available on all plans, with a separate 'Research' feature on paid plans.",
-                    "category": "Information Retrieval",
-                    "missing_count": 1
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "deep-research",
@@ -26198,12 +26155,12 @@
                     "id": "prompt-caching",
                     "name": "Prompt Caching",
                     "aliases": [],
-                    "status": "discontinued",
-                    "effective_date": "null",
-                    "last_updated": "2026-10-19",
-                    "description": "Reduces repeat input costs. For Opus 5.5 and Sonnet 5.5, cache reads cost 0.05x the base input rate, and for Fable 5.1, it's 0.025x. Sonnet 5, Haiku 5.5, and Haiku 4.5 cache hits cost 0.1x base input.",
-                    "category": "cost_optimization",
-                    "missing_count": 2
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Reduces costs and latency by reusing previously processed portions of your prompt across API calls",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "batch-api",
@@ -26218,16 +26175,14 @@
                 },
                 {
                     "id": "computer-use",
-                    "name": "Computer Use",
-                    "aliases": [
-                        "Desktop Interaction"
-                    ],
+                    "name": "ブラウザとコンピューターの使用",
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2024-10-22",
+                    "effective_date": null,
                     "last_updated": null,
-                    "description": "Allows Claude 3.5 Sonnet to interact with a computer's desktop environment by moving the cursor, clicking buttons, and typing text to perform multi-step tasks across applications.",
-                    "category": "Agentic Capabilities",
-                    "missing_count": 1
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "models-api",
@@ -26695,14 +26650,16 @@
                 },
                 {
                     "id": "fast-mode",
-                    "name": "Fast Mode",
-                    "aliases": [],
-                    "status": "discontinued",
+                    "name": "高速モード",
+                    "aliases": [
+                        "Fast mode"
+                    ],
+                    "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-06-01",
-                    "description": "Available on some Opus models (e.g., Opus 4.8) for approximately 2.5x speed at a higher price.",
-                    "category": "Performance",
-                    "missing_count": 4
+                    "last_updated": null,
+                    "description": "Provides up to 2.5x higher output tokens per second at premium pricing",
+                    "category": "",
+                    "missing_count": 0
                 },
                 {
                     "id": "enterprise-search",
@@ -27368,6 +27325,52 @@
                     "last_updated": "2026-10-21",
                     "description": "Claude is trained using a constitution to improve ethical and legal compliance, focusing on being helpful, harmless, and honest. Designed with safety and values alignment at its core.",
                     "category": "safety_ethics",
+                    "missing_count": 0
+                },
+                {
+                    "id": "code-execution",
+                    "name": "コード実行",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
+                },
+                {
+                    "id": "design",
+                    "name": "デザイン",
+                    "aliases": [
+                        "Design"
+                    ],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
+                },
+                {
+                    "id": "plugins",
+                    "name": "プラグイン",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
+                    "missing_count": 0
+                },
+                {
+                    "id": "voice",
+                    "name": "音声",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
+                    "category": "",
                     "missing_count": 0
                 }
             ],
@@ -28956,8 +28959,8 @@
                 }
             ],
             "status": "available",
-            "last_verified": "2026-11-24",
-            "update_failed": true,
+            "last_verified": "2026-12-17",
+            "update_failed": false,
             "api_pricing": [
                 {
                     "id": "fable-5-1-api",
