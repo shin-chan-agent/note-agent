@@ -7,6 +7,7 @@ from rewrite import rewrite_article
 from utils.gemini_client import (
     call_gemini,
     GeminiDailyQuotaExceeded,
+    GeminiServiceUnavailable,
 )
 from utils.evaluation_parser import parse_evaluation
 from utils.logger import (
@@ -398,7 +399,8 @@ def generate_article(
                 "latest_result": latest_result,
             }
 
-        except GeminiDailyQuotaExceeded:
+        except (GeminiDailyQuotaExceeded, GeminiServiceUnavailable):
+            # API共通処理で停止判定済み。外側の再試行で呼び出しを重複させない。
             raise
 
         except Exception as e:
