@@ -41,6 +41,10 @@ AI_SERVICES = {
             "platform.openai.com",
             "help.openai.com",
         ],
+        "official_sources": [
+            {"name": "ChatGPT Release Notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+            {"name": "OpenAI API Pricing", "url": "https://platform.openai.com/pricing/"},
+        ],
     },
 
     "gemini": {
@@ -48,9 +52,15 @@ AI_SERVICES = {
         "enabled": True,
         "official_domains": [
             "ai.google.dev",
+            "gemini.google",
             "cloud.google.com",
             "deepmind.google",
             "developers.googleblog.com",
+        ],
+        "official_sources": [
+            {"name": "Gemini Apps Release Notes", "url": "https://gemini.google/release-notes/"},
+            {"name": "Gemini API Models", "url": "https://ai.google.dev/gemini-api/docs/models"},
+            {"name": "Gemini API Pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing"},
         ],
     },
 
@@ -60,6 +70,12 @@ AI_SERVICES = {
         "official_domains": [
             "anthropic.com",
             "docs.anthropic.com",
+            "claude.com",
+        ],
+        "official_sources": [
+            {"name": "Claude Changelog", "url": "https://claude.com/changelog"},
+            {"name": "Claude Model Deprecations", "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"},
+            {"name": "Claude API Pricing", "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"},
         ],
     },
 
@@ -68,6 +84,12 @@ AI_SERVICES = {
         "enabled": True,
         "official_domains": [
             "anthropic.com",
+            "claude.com",
+            "docs.anthropic.com",
+        ],
+        "official_sources": [
+            {"name": "Claude Changelog", "url": "https://claude.com/changelog"},
+            {"name": "Claude Code Documentation", "url": "https://docs.anthropic.com/en/docs/claude-code/overview"},
         ],
     },
 
@@ -78,6 +100,11 @@ AI_SERVICES = {
             "copilot.microsoft.com",
             "support.microsoft.com",
             "microsoft.com",
+            "learn.microsoft.com",
+        ],
+        "official_sources": [
+            {"name": "Microsoft Copilot App Updates", "url": "https://support.microsoft.com/en-us/microsoft-copilot-app/learning/changes-microsoft-copilot-app"},
+            {"name": "Microsoft 365 Copilot Release Notes", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"},
         ],
     },
 
@@ -86,6 +113,11 @@ AI_SERVICES = {
         "enabled": True,
         "official_domains": [
             "perplexity.ai",
+            "docs.perplexity.ai",
+        ],
+        "official_sources": [
+            {"name": "Perplexity Changelog", "url": "https://www.perplexity.ai/changelog"},
+            {"name": "Perplexity Plans and Pricing", "url": "https://www.perplexity.ai/ja/hub/pricing"},
         ],
     },
 
@@ -96,6 +128,11 @@ AI_SERVICES = {
             "notebooklm.google.com",
             "support.google.com",
             "blog.google",
+            "workspaceupdates.googleblog.com",
+        ],
+        "official_sources": [
+            {"name": "Google Workspace Updates - NotebookLM", "url": "https://workspaceupdates.googleblog.com/search/label/NotebookLM"},
+            {"name": "Google NotebookLM Product Blog", "url": "https://blog.google/innovation-and-ai/products/notebooklm/"},
         ],
     },
 
@@ -106,6 +143,10 @@ AI_SERVICES = {
             "canva.com",
             "canva.dev",
         ],
+        "official_sources": [
+            {"name": "Canva Product Newsroom", "url": "https://www.canva.com/newsroom/news/?category=product"},
+            {"name": "Canva Pricing", "url": "https://www.canva.com/pricing/"},
+        ],
     },
 
     "capcut": {
@@ -114,6 +155,9 @@ AI_SERVICES = {
         "official_domains": [
             "capcut.com",
             "support.capcut.com",
+        ],
+        "official_sources": [
+            {"name": "CapCut New Releases", "url": "https://www.capcut.com/resource/new-release"},
         ],
     },
 }
