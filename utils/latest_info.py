@@ -72,64 +72,87 @@ def _is_official_url(url, allowed_domains):
 
 
 def fetch_official_sources(service):
-    """設定された公式ページだけを取得する。"""
+    """設定された公式ページだけを取得する。403等の場合は公式URLの代替候補を試す。"""
 
     sources = []
     allowed_domains = service.get("official_domains", [])
 
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": (
+            "text/html,application/xhtml+xml,application/xml;"
+            "q=0.9,image/avif,image/webp,*/*;q=0.8"
+        ),
+        "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cache-Control": "no-cache",
+    }
+
     for source in service.get("official_sources", []):
-        url = source.get("url", "")
-        name = source.get("name", url)
+        name = source.get("name", source.get("url", ""))
+        urls = [source.get("url", "")] + source.get("fallback_urls", [])
+        fetched = False
 
-        try:
-            response = requests.get(
-                url,
-                headers={
-                    "User-Agent": "shin-chan-agent/1.0 (+official information checker)"
-                },
-                timeout=20,
-            )
-            response.raise_for_status()
-
-            if not _is_official_url(
-                response.url,
-                allowed_domains,
-            ):
-                log_error(
-                    f"公式ドメイン外へのリダイレクトを検出: {name} / {response.url}"
-                )
+        for url in urls:
+            if not url:
                 continue
 
-            parser = OfficialPageTextParser()
-            parser.feed(response.text)
-            page_text = "\n".join(parser.parts)
+            try:
+                response = requests.get(
+                    url,
+                    headers=headers,
+                    timeout=25,
+                )
+                response.raise_for_status()
 
-            if len(page_text) < 200:
+                if not _is_official_url(response.url, allowed_domains):
+                    log_error(
+                        f"公式ドメイン外へのリダイレクトを検出: "
+                        f"{name} / {response.url}"
+                    )
+                    continue
+
+                parser = OfficialPageTextParser()
+                parser.feed(response.text)
+                page_text = "\n".join(parser.parts)
+
+                if len(page_text) < 200:
+                    log_warning(
+                        f"公式ページから十分な本文を取得できません: "
+                        f"{name} / {response.url}"
+                    )
+                    continue
+
+                sources.append({
+                    "name": name,
+                    "url": response.url,
+                    "text": page_text[:10000],
+                    "fetched_at": datetime.now(
+                        ZoneInfo("Asia/Tokyo")
+                    ).isoformat(timespec="seconds"),
+                })
+
+                log_info(
+                    f"公式情報を取得: {name} ({len(page_text)}文字)"
+                )
+                fetched = True
+                break
+
+            except requests.RequestException as e:
                 log_warning(
-                    f"公式ページから十分な本文を取得できません: {name}"
+                    f"公式ページ取得失敗: {name} / {url} / {e}"
                 )
-                continue
+            except Exception as e:
+                log_warning(
+                    f"公式ページ解析失敗: {name} / {url} / {e}"
+                )
 
-            sources.append({
-                "name": name,
-                "url": response.url,
-                "text": page_text[:10000],
-                "fetched_at": datetime.now(
-                    ZoneInfo("Asia/Tokyo")
-                ).isoformat(timespec="seconds"),
-            })
-
-            log_info(
-                f"公式情報を取得: {name} ({len(page_text)}文字)"
-            )
-
-        except requests.RequestException as e:
+        if not fetched and len(urls) > 1:
             log_warning(
-                f"公式ページ取得失敗: {name} / {e}"
-            )
-        except Exception as e:
-            log_warning(
-                f"公式ページ解析失敗: {name} / {e}"
+                f"公式ページの代替URLも含め取得できませんでした: {name}"
             )
 
     if not sources:
