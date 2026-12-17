@@ -1,10 +1,10 @@
 # Geminiモデル設定
-GEMINI_MODEL_ARTICLE = "gemini-2.5-flash"
-GEMINI_MODEL_EVALUATION = "gemini-2.5-flash"
-GEMINI_MODEL_REWRITE = "gemini-2.5-flash"
-GEMINI_MODEL_SNS = "gemini-2.5-flash"
-GEMINI_MODEL_VIDEO = "gemini-2.5-flash"
-GEMINI_MODEL_LATEST = "gemini-2.5-flash"
+GEMINI_MODEL_ARTICLE = "gemini-3.5-flash-lite"
+GEMINI_MODEL_EVALUATION = "gemini-3.5-flash-lite"
+GEMINI_MODEL_REWRITE = "gemini-3.5-flash-lite"
+GEMINI_MODEL_SNS = "gemini-3.5-flash-lite"
+GEMINI_MODEL_VIDEO = "gemini-3.5-flash-lite"
+GEMINI_MODEL_LATEST = "gemini-3.5-flash-lite"
 
 
 # 品質チェック設定
