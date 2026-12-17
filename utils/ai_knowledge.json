@@ -57919,33 +57919,13 @@
         "gemini_notebook": {
             "name": "Gemini Notebook",
             "status": "available",
-            "last_verified": "2026-11-29",
-            "updated_at": "2026-11-29",
+            "last_verified": "2026-12-18",
+            "updated_at": "2026-12-18",
             "sources": [
                 {
-                    "name": "Google Notebook LM",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGShLiH0fNo_svU6P_17iyPPDc72A5hFFM3GAMtKO3JDUurmVPpP-yZpGemnXeygLFw-dQOJiv9ZOA8SV1IfMQGYRxerXmyEn87-SzabMXblI78FHJeZ_b_EWalKDcx7dHhJ8Bo",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "NotebookLM | Artificial Intelligence - ASU AI - Arizona State University",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHN9pRVGVdnBf010FKzfB7jeDoqAvx_pYXGfdN8QmpT4NC7omL8HkNXTGBt8yLw_DZM7wjaoYLO9ejTV0iAD5nibIt3FYAMqten5iclIDkINiUhu2MmJyka",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "What Is NotebookLM (Now Gemini Notebook)? Google's AI Research Tool Explained",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAlvR1TPzf1isVxGb7c2vQ47bHZhAVpJOInsb_AC_gqysa36_XUh1MQHao-AXo0YLCth0kTC4eJ6d_6LfBADM12yRosyzYBpNpXm80GELx3GGjllxAObZY34Hfyv0MVG5ueA==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "Top 5 Limitations of NotebookLM vs. AIdeaFlow: A Comprehensive Comparison",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEck_Al5_YRXoP20SmZePEy1gdn61Mu-cUgcLXe9SfB_b320bbcGCaVHhVPcNYr2NK4Nv-y52BXZPIYLRhHtF0Cv8vFd0eqZNyKnTO-OKktNRt7YO6E7gqVp5TDpxI9HqhNnDXeb2e_kkn7P3jsM0KxaDSXe9Fc3zKdhVH-43MbE8nhdctWZAJnNvLPm7s7SWCo8L5NN59qVFgNEzPu_XztGAsubZJmug==",
-                    "verified_at": "2026-11-28"
-                },
-                {
-                    "name": "NotebookLM Pricing 2026: Free vs Plus vs Pro, Limits - StudyTexter",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHmhKFssu-QGkgnQOwF-BSXFPQlp1TvxtKwjMuTU5KEsFqb6iaOgfRl9Vd4aPw1b2F3A53FUhAWmiQCM3wulF3GKPnSd9FCpcBgbfnycfYDTX21FfiCXi1_oCZWx1i4UUCiH_SL-Ly_Z6cplMNN4h-BkTfjpshAy-L",
-                    "verified_at": "2026-11-28"
+                    "name": "Google Workspace Updates - NotebookLM",
+                    "url": "https://workspaceupdates.googleblog.com/search/label/NotebookLM",
+                    "verified_at": "2026-12-18"
                 }
             ],
             "models": [

@@ -82,3 +82,69 @@ LATEST: OK
 [2026-12-18 01:32:00] [INFO] 記事履歴を保存しました。
 [2026-12-18 01:32:01] [INFO] 記事完成通知をLINEへ送信しました。
 [2026-12-18 01:32:02] [INFO] 生成コンテンツをメールへ送信しました。
+[2026-12-18 05:38:13] [INFO] 対象サービス: ['chatgpt', 'gemini', 'canva', 'capcut']
+[2026-12-18 05:38:14] [INFO] DB更新対象: ['canva']
+[2026-12-18 05:38:14] [INFO] バックグラウンド更新対象: gemini_notebook
+[2026-12-18 05:38:14] [INFO] canva の最新情報を取得します
+[2026-12-18 05:38:14] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/?category=product / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/?category=product
+[2026-12-18 05:38:14] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/ja_jp/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/ja_jp/newsroom/news/
+[2026-12-18 05:38:14] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/
+[2026-12-18 05:38:14] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Product Newsroom
+[2026-12-18 05:38:14] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/ / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/
+[2026-12-18 05:38:14] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/?region=japan / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/?region=japan
+[2026-12-18 05:38:14] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Pricing
+[2026-12-18 05:38:14] [ERROR] canva の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Canva
+[2026-12-18 05:38:14] [INFO] 対象サービスのAI知識DB更新が完了しました。
+[2026-12-18 05:38:14] [INFO] 記事で使用するAI知識DBはすべて安全利用期限内です。
+[2026-12-18 05:38:14] [INFO] gemini_notebook の最新情報を取得します
+[2026-12-18 05:38:15] [INFO] 公式情報を取得: Google Workspace Updates - NotebookLM (1964文字)
+[2026-12-18 05:38:15] [WARNING] 公式ページから十分な本文を取得できません: Google NotebookLM Product Blog / https://blog.google/innovation-and-ai/products/gemini-notebook/
+[2026-12-18 05:38:15] [INFO] [Token計測] operation=knowledge_update model=gemini-3.5-flash-lite input_tokens=1082
+[2026-12-18 05:38:21] [INFO] [Token実測] operation=knowledge_update model=gemini-3.5-flash-lite prompt_tokens=1082
+[2026-12-18 05:38:21] [INFO] 公式情報の整理完了: gemini_notebook / 取得元 1件
+[2026-12-18 05:38:21] [INFO] gemini_notebook のAI知識DBへの反映が完了しました
+[2026-12-18 05:38:21] [INFO] バックグラウンドAI知識DB更新が完了しました。
+[2026-12-18 05:38:22] [INFO] [Token計測] operation=article_generation model=gemini-3.5-flash-lite input_tokens=62865
+[2026-12-18 05:38:28] [INFO] [Token実測] operation=article_generation model=gemini-3.5-flash-lite prompt_tokens=62865
+[2026-12-18 05:38:28] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=53458
+[2026-12-18 05:38:34] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=53458
+[2026-12-18 05:38:34] [INFO] 記事スコア：85
+SCORE: 85
+SEO: 85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・ショート動画の編集フェーズで言及されているCapCutの自動キャプション生成機能に関して、無料プランにおける月ごとの利用制限について少し補足すると、初心者がより計画的に利用しやすくなります。
+・CanvaのMagic Media機能を利用する際のデザインのコツを具体的に1つ追加すると、ビジュアル作成のイメージがさらに湧きやすくなります。
+[2026-12-18 05:38:34] [INFO] 品質スコア：85
+[2026-12-18 05:38:34] [INFO] SEOスコア：85
+[2026-12-18 05:38:34] [WARNING] 1回目のリライトを開始します。
+[2026-12-18 05:38:34] [INFO] [Token計測] operation=article_rewrite model=gemini-3.5-flash-lite input_tokens=33210
+[2026-12-18 05:38:41] [INFO] [Token実測] operation=article_rewrite model=gemini-3.5-flash-lite prompt_tokens=33210
+[2026-12-18 05:38:41] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=53528
+[2026-12-18 05:38:45] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=53528
+[2026-12-18 05:38:45] [INFO] リライト後スコア：90
+SCORE: 90
+SEO: 90
+DUPLICATE: OK
+LATEST: OK
+
+改善点なし
+[2026-12-18 05:38:45] [INFO] 品質スコア：90
+[2026-12-18 05:38:45] [INFO] SEOスコア：90
+[2026-12-18 05:38:45] [INFO] 再評価で追加の改善指示がなく、重複・最新情報にも問題がないためリライトを終了します。
+[2026-12-18 05:38:45] [INFO] 記事生成成功のため、テーマ×切り口を履歴へ登録しました。
+[2026-12-18 05:38:45] [INFO] [Token計測] operation=sns_generation model=gemini-3.5-flash-lite input_tokens=2698
+[2026-12-18 05:38:53] [INFO] [Token実測] operation=sns_generation model=gemini-3.5-flash-lite prompt_tokens=2698
+[2026-12-18 05:38:53] [INFO] [Token計測] operation=video_generation model=gemini-3.5-flash-lite input_tokens=2010
+[2026-12-18 05:38:58] [INFO] [Token実測] operation=video_generation model=gemini-3.5-flash-lite prompt_tokens=2010
+[2026-12-18 05:38:58] [INFO] 生成コンテンツを保存しました: generated/2026/12/20261218_053858
+[2026-12-18 05:38:58] [INFO] 記事履歴を保存しました。
+[2026-12-18 05:38:59] [INFO] 記事完成通知をLINEへ送信しました。
+[2026-12-18 05:39:00] [INFO] 生成コンテンツをメールへ送信しました。
