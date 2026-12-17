@@ -65,6 +65,7 @@ def rewrite_article(
         client,
         model=GEMINI_MODEL_REWRITE,
         contents=prompt,
+        operation="article_rewrite",
     )
 
     return response.text
