@@ -17,6 +17,7 @@ def generate_video_scripts(client, article):
         client,
         model=GEMINI_MODEL_VIDEO,
         contents=prompt,
+        operation="video_generation",
     )
 
     video_30 = response.text.strip()
