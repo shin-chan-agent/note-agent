@@ -153,6 +153,7 @@ def generate_article(
                 client,
                 model=GEMINI_MODEL_ARTICLE,
                 contents=prompt,
+                operation="article_generation",
             )
 
             generated_text = response.text
