@@ -12,6 +12,7 @@ def generate_sns_posts(client, article):
         client,
         model=GEMINI_MODEL_SNS,
         contents=prompt,
+        operation="sns_generation",
     )
 
     text = response.text.strip()
