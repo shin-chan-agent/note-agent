@@ -351,6 +351,7 @@ def fetch_service_info(client, service_id):
         client,
         model=GEMINI_MODEL_LATEST,
         contents=prompt,
+        operation="knowledge_update",
     )
 
     if not response.text:
