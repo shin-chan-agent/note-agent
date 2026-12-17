@@ -358,6 +358,7 @@ DUPLICATE: NGの場合は、
         client,
         model=GEMINI_MODEL_EVALUATION,
         contents=prompt,
+        operation="quality_evaluation",
     )
 
     return response.text
