@@ -4,7 +4,7 @@ import time
 from config import MAX_RETRY
 from config import GEMINI_RETRY_WAIT
 
-from utils.logger import log_warning
+from utils.logger import log_warning, log_info
 
 
 class GeminiDailyQuotaExceeded(Exception):
@@ -179,6 +179,7 @@ def call_gemini(
     config=None,
     max_retry=MAX_RETRY,
     wait=GEMINI_RETRY_WAIT,
+    operation="unknown",
 ):
     """
     Gemini API共通呼び出し。
@@ -207,6 +208,34 @@ def call_gemini(
             "max_retryは1以上に設定してください。"
         )
 
+    # 生成APIを呼ぶ前に入力トークン数を計測する。
+    # count_tokensの失敗で本来の生成処理を止めない。
+    input_tokens = None
+    try:
+        token_result = client.models.count_tokens(
+            model=model,
+            contents=contents,
+        )
+        input_tokens = getattr(token_result, "total_tokens", None)
+        if input_tokens is None:
+            input_tokens = getattr(token_result, "totalTokens", None)
+
+        if input_tokens is not None:
+            log_info(
+                f"[Token計測] operation={operation} model={model} "
+                f"input_tokens={input_tokens}"
+            )
+        else:
+            log_warning(
+                f"[Token計測] operation={operation} model={model} "
+                "count_tokensの応答にトークン数がありません。"
+            )
+    except Exception as token_error:
+        log_warning(
+            f"[Token計測失敗] operation={operation} model={model} "
+            f"error={token_error}。生成処理は継続します。"
+        )
+
     for attempt in range(max_retry):
 
         try:
@@ -226,6 +255,27 @@ def call_gemini(
             if not isinstance(response_text, str) or not response_text.strip():
                 raise Exception(
                     "Gemini returned empty response"
+                )
+
+            # API応答のusage_metadataに含まれる実測値も記録する。
+            usage = getattr(response, "usage_metadata", None)
+            actual_input_tokens = getattr(
+                usage,
+                "prompt_token_count",
+                None,
+            ) if usage is not None else None
+
+            if actual_input_tokens is None and usage is not None:
+                actual_input_tokens = getattr(
+                    usage,
+                    "promptTokenCount",
+                    None,
+                )
+
+            if actual_input_tokens is not None:
+                log_info(
+                    f"[Token実測] operation={operation} model={model} "
+                    f"prompt_tokens={actual_input_tokens}"
                 )
 
             return response
