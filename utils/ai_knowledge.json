@@ -48405,33 +48405,18 @@
         "claude_code": {
             "name": "Claude Code",
             "status": "available",
-            "last_verified": "2026-11-26",
-            "updated_at": "2026-11-26",
+            "last_verified": "2026-12-18",
+            "updated_at": "2026-12-18",
             "sources": [
                 {
-                    "name": "Plans & pricing | Claude by Anthropic",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYwA-NuNESkFDcvLgblV8Uj17KFGuY55w5heWRgQ9B3_Sydo2Nf-FyFho0MRfb1qMCtSFgjIoNxfQNU00p26mGhnHeuIRmUR7jvFK_-jvnuUxvAQk8",
-                    "verified_at": "2026-11-26"
+                    "name": "Claude Changelog",
+                    "url": "https://claude.com/ja/changelog",
+                    "verified_at": "2026-12-18"
                 },
                 {
-                    "name": "Pricing - Claude Platform Docs",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENvkvHcVemd_BJm7J5AW5o4Yqp4TY4hwfxldipnPf6njrNjNMiv8oE1Se27GZqUCUAWn4YWMpP3As8WHhsmaZdGA-0spvoNAHq3I0r1whOtqZ1kWMm9hbn2dAfA-EThQVK0nycZsaawxTOHHsQSpbu7L7p",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Claude API Pricing (2026): Per-Million-Token Rates for Every Model - Sentra.app",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP135UmWKWPvoBslpEq_3ictBsSXa9k_M72nEbMdsRPf25jiian2nY6E6qZBoRPf1p6aVIUec8RgBvQkCctFADarMxle3dtCxxvhLTIRiyibAUKdGSa2PoXZyINy2Sf8e5h-KDD3iQozdHYpow",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Claude Pricing 2026: Plans, Costs, Limits and API Prices - Enrich Labs",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXyKAzS2AZ7oyhtjMG3B6tRrHRRXA2XQ1nLYN3WzTI9gtGnADDTzIlmfzazdqHk-5A5eBFFVrY_TAZDiXWLBL1sLwi6cCXsNyrpL9pLfFMQikPgls4rLQeBnjT--XBab9iQBkz96fXrQ==",
-                    "verified_at": "2026-11-26"
-                },
-                {
-                    "name": "Claude API Pricing 2026: Anthropic Cost Reference - EvoLink",
-                    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK-9Z3PP_yr0TLjmXNLuBO87foWOhWeO-Yha7SriccN5ExRCWf0LfUOMuUHtnYDit6ShandZ2PdPyjoJ1Ik9w_dUGcjGIy3qu89mj4_whhXlT_CzQUPcfEcXJtj0M_og8XLUyvIlMC3RKv_uVmgiwi",
-                    "verified_at": "2026-11-26"
+                    "name": "Claude Code Documentation",
+                    "url": "https://code.claude.com/docs/en/overview",
+                    "verified_at": "2026-12-18"
                 }
             ],
             "models": [
@@ -51835,6 +51820,39 @@
                     "last_updated": "2026-11-25",
                     "description": "A markdown file added to the project root that Claude Code reads at the start of every session to get project instructions and boundaries.",
                     "category": "Code Understanding",
+                    "missing_count": 0
+                },
+                {
+                    "id": "voice-conversation",
+                    "name": "Claude Codeでの音声会話",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-15",
+                    "description": "ウェブ版とデスクトップ版のClaude Codeで、Claudeと音声で会話できるようになりました。",
+                    "category": "音声",
+                    "missing_count": 0
+                },
+                {
+                    "id": "ssh-sessions",
+                    "name": "SSH セッション",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-15",
+                    "description": "Claude Desktop の Code タブでの SSH セッション。ご自身で管理しているリモートマシン上で Claude Code を実行できます。",
+                    "category": "Claude Code",
+                    "missing_count": 0
+                },
+                {
+                    "id": "mcp-events",
+                    "name": "MCP イベント",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": "2026-12-15",
+                    "description": "Claude Code が MCP サーバーからのイベントに反応できるようにする仕組み。",
+                    "category": "プラグイン",
                     "missing_count": 0
                 }
             ],
