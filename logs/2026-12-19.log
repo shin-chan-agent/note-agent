@@ -1,0 +1,40 @@
+[2026-12-19 05:36:51] [INFO] 対象サービス: ['chatgpt', 'gemini', 'claude', 'copilot', 'claude_code']
+[2026-12-19 05:36:51] [INFO] DB更新対象: []
+[2026-12-19 05:36:51] [INFO] バックグラウンド更新対象: canva
+[2026-12-19 05:36:51] [INFO] 対象サービスのAI知識DBは最新のため、更新をスキップします。
+[2026-12-19 05:36:51] [INFO] 記事で使用するAI知識DBはすべて安全利用期限内です。
+[2026-12-19 05:36:51] [INFO] canva の最新情報を取得します
+[2026-12-19 05:36:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/?category=product / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/?category=product
+[2026-12-19 05:36:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/ja_jp/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/ja_jp/newsroom/news/
+[2026-12-19 05:36:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/
+[2026-12-19 05:36:51] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Product Newsroom
+[2026-12-19 05:36:52] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/ / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/
+[2026-12-19 05:36:52] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/?region=japan / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/?region=japan
+[2026-12-19 05:36:52] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Pricing
+[2026-12-19 05:36:52] [ERROR] canva の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Canva
+[2026-12-19 05:36:52] [INFO] バックグラウンドAI知識DB更新が完了しました。
+[2026-12-19 05:36:52] [INFO] [Token計測] operation=article_generation model=gemini-3.5-flash-lite input_tokens=77386
+[2026-12-19 05:37:02] [INFO] [Token実測] operation=article_generation model=gemini-3.5-flash-lite prompt_tokens=77386
+[2026-12-19 05:37:02] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=64110
+[2026-12-19 05:37:03] [WARNING] Gemini API 503リトライ (1/3) : 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} <Response [503 Service Unavailable]>
+[2026-12-19 05:37:03] [WARNING] 503の一時的な高負荷を考慮し、30秒待機します...
+[2026-12-19 05:37:34] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=64110
+[2026-12-19 05:37:34] [INFO] 記事スコア：90
+SCORE: 90
+SEO: 90
+DUPLICATE: OK
+LATEST: OK
+
+改善点なし
+[2026-12-19 05:37:34] [INFO] 品質スコア：90
+[2026-12-19 05:37:34] [INFO] SEOスコア：90
+[2026-12-19 05:37:34] [INFO] すべての品質基準をクリアしました。
+[2026-12-19 05:37:34] [INFO] 記事生成成功のため、テーマ×切り口を履歴へ登録しました。
+[2026-12-19 05:37:34] [INFO] [Token計測] operation=sns_generation model=gemini-3.5-flash-lite input_tokens=2156
+[2026-12-19 05:37:38] [INFO] [Token実測] operation=sns_generation model=gemini-3.5-flash-lite prompt_tokens=2156
+[2026-12-19 05:37:38] [INFO] [Token計測] operation=video_generation model=gemini-3.5-flash-lite input_tokens=1468
+[2026-12-19 05:37:39] [INFO] [Token実測] operation=video_generation model=gemini-3.5-flash-lite prompt_tokens=1468
+[2026-12-19 05:37:39] [INFO] 生成コンテンツを保存しました: generated/2026/12/20261219_053739
+[2026-12-19 05:37:39] [INFO] 記事履歴を保存しました。
+[2026-12-19 05:37:40] [INFO] 記事完成通知をLINEへ送信しました。
+[2026-12-19 05:37:42] [INFO] 生成コンテンツをメールへ送信しました。
