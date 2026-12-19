@@ -1,0 +1,124 @@
+[2026-12-20 04:52:51] [INFO] 対象サービス: ['chatgpt', 'gemini', 'canva', 'capcut']
+[2026-12-20 04:52:51] [INFO] DB更新対象: ['canva']
+[2026-12-20 04:52:51] [INFO] バックグラウンド更新対象: perplexity
+[2026-12-20 04:52:51] [INFO] canva の最新情報を取得します
+[2026-12-20 04:52:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/?category=product / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/?category=product
+[2026-12-20 04:52:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/ja_jp/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/ja_jp/newsroom/news/
+[2026-12-20 04:52:51] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/
+[2026-12-20 04:52:51] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Product Newsroom
+[2026-12-20 04:52:52] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/ / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/
+[2026-12-20 04:52:52] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/?region=japan / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/?region=japan
+[2026-12-20 04:52:52] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Pricing
+[2026-12-20 04:52:52] [ERROR] canva の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Canva
+[2026-12-20 04:52:52] [INFO] 対象サービスのAI知識DB更新が完了しました。
+[2026-12-20 04:52:52] [INFO] 記事で使用するAI知識DBはすべて安全利用期限内です。
+[2026-12-20 04:52:52] [INFO] perplexity の最新情報を取得します
+[2026-12-20 04:52:52] [WARNING] 公式ページ取得失敗: Perplexity Changelog / https://www.perplexity.ai/changelog / 403 Client Error: Forbidden for url: https://www.perplexity.ai/changelog
+[2026-12-20 04:52:52] [WARNING] 公式ページ取得失敗: Perplexity Plans and Pricing / https://www.perplexity.ai/ja/hub/pricing / 403 Client Error: Forbidden for url: https://www.perplexity.ai/ja/hub/pricing
+[2026-12-20 04:52:52] [ERROR] perplexity の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Perplexity
+[2026-12-20 04:52:52] [INFO] バックグラウンドAI知識DB更新が完了しました。
+[2026-12-20 04:52:52] [INFO] [Token計測] operation=article_generation model=gemini-3.5-flash-lite input_tokens=62491
+[2026-12-20 04:52:57] [INFO] [Token実測] operation=article_generation model=gemini-3.5-flash-lite prompt_tokens=62491
+[2026-12-20 04:52:57] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=52621
+[2026-12-20 04:52:59] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=52621
+[2026-12-20 04:52:59] [INFO] 記事スコア：88
+SCORE: 88
+SEO: 85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・初心者がより具体的な収益化のイメージを持てるよう、無料AIで作った土台をどのようなプラットフォーム（noteやクラウドソーシングなど）で活かすと収益につながりやすいかという一歩先の具体例を少しだけ補足すると、記事の価値がさらに高まります。
+[2026-12-20 04:52:59] [INFO] 品質スコア：88
+[2026-12-20 04:52:59] [INFO] SEOスコア：85
+[2026-12-20 04:52:59] [WARNING] 1回目のリライトを開始します。
+[2026-12-20 04:52:59] [INFO] [Token計測] operation=article_rewrite model=gemini-3.5-flash-lite input_tokens=32744
+[2026-12-20 04:53:02] [INFO] [Token実測] operation=article_rewrite model=gemini-3.5-flash-lite prompt_tokens=32744
+[2026-12-20 04:53:03] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=52668
+[2026-12-20 04:53:04] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=52668
+[2026-12-20 04:53:04] [INFO] リライト後スコア：85
+SCORE: 85
+SEO: 85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・ステップ3の解説において、noteなどのプラットフォームやクラウドソーシングでの具体的な案件の探し方を少し補足すると、初心者がさらに行動に移しやすくなります。
+・無料のAIツールを実際に操作する際の手順や画面のイメージについて、簡単に触れておくと初心者にとってより親切です。
+[2026-12-20 04:53:04] [INFO] 品質スコア：85
+[2026-12-20 04:53:04] [INFO] SEOスコア：85
+[2026-12-20 04:53:04] [WARNING] 2回目のリライトを開始します。
+[2026-12-20 04:53:04] [INFO] [Token計測] operation=article_rewrite model=gemini-3.5-flash-lite input_tokens=32794
+[2026-12-20 04:53:07] [INFO] [Token実測] operation=article_rewrite model=gemini-3.5-flash-lite prompt_tokens=32794
+[2026-12-20 04:53:07] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=52687
+[2026-12-20 04:53:07] [WARNING] Gemini API 429診断情報
+model=gemini-3.5-flash-lite
+exception_type=ClientError
+code=429
+status=RESOURCE_EXHAUSTED
+google_search_enabled=False
+quota_details={"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 52.378626083s.", "status": "RESOURCE_EXHAUSTED", "details": [{"@type": "type.googleapis.com/google.rpc.Help", "links": [{"description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits"}]}, {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"description": "Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.", "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count", "quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier", "quotaDimensions": {"location": "global", "model": "gemini-3.5-flash-lite"}, "quotaValue": "250000"}]}, {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "52s"}]}}
+response_details=<Response [429 Too Many Requests]>
+error_message=429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 52.378626083s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}}
+[2026-12-20 04:53:07] [WARNING] Gemini APIリトライ (1/3) : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 52.378626083s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}} 429 RESOURCE_EXHAUSTED You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 52.378626083s. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 52.378626083s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}} <Response [429 Too Many Requests]>
+[2026-12-20 04:53:07] [WARNING] 60秒待機します...
+[2026-12-20 04:54:09] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=52687
+[2026-12-20 04:54:09] [INFO] リライト後スコア：88
+SCORE: 88
+SEO: 85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・タイトルや導入部分に主要キーワードである「AI副業」と「収益化」が自然に含まれており初心者向けに分かりやすく構成されていますが、H2・H3見出しにも主要キーワードをもう少し自然に散りばめるとSEO効果を高められます。
+・noteなどのプラットフォームで収益化を目指す際の具体的なマネタイズのイメージ（記事の売り方や案件の探し方）について、さらに具体的なファーストステップの事例を1つ補足すると、読者がより実際に行動しやすくなります。
+[2026-12-20 04:54:09] [INFO] 品質スコア：88
+[2026-12-20 04:54:09] [INFO] SEOスコア：85
+[2026-12-20 04:54:09] [WARNING] 3回目のリライトを開始します。
+[2026-12-20 04:54:09] [INFO] [Token計測] operation=article_rewrite model=gemini-3.5-flash-lite input_tokens=32862
+[2026-12-20 04:54:12] [INFO] [Token実測] operation=article_rewrite model=gemini-3.5-flash-lite prompt_tokens=32862
+[2026-12-20 04:54:12] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=52738
+[2026-12-20 04:54:14] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=52738
+[2026-12-20 04:54:14] [INFO] リライト後スコア：85
+SCORE: 85
+SEO: 90
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・AIツールのモデル名（ChatGPTのGPT-6 LunaやGeminiのGemini 3.5 Flash-Liteなど）に言及されていますが、無料プランでの実際の操作画面や出力結果のイメージを少し補足すると、初心者がさらにイメージしやすくなります。
+・noteでの有料記事販売やクラウドソーシングを挙げているため、具体的な案件の探し方や出品のハードルについての簡単なアドバイスを加えると、実践につながりやすくなります。
+[2026-12-20 04:54:14] [INFO] 品質スコア：85
+[2026-12-20 04:54:14] [INFO] SEOスコア：90
+[2026-12-20 04:54:14] [WARNING] リライトを最大3回実行しましたが、品質基準に届きませんでした。
+[2026-12-20 04:54:14] [INFO] 記事生成成功のため、テーマ×切り口を履歴へ登録しました。
+[2026-12-20 04:54:14] [INFO] [Token計測] operation=sns_generation model=gemini-3.5-flash-lite input_tokens=2295
+[2026-12-20 04:54:18] [INFO] [Token実測] operation=sns_generation model=gemini-3.5-flash-lite prompt_tokens=2295
+[2026-12-20 04:54:18] [INFO] [Token計測] operation=video_generation model=gemini-3.5-flash-lite input_tokens=1607
+[2026-12-20 04:54:18] [INFO] [Token実測] operation=video_generation model=gemini-3.5-flash-lite prompt_tokens=1607
+[2026-12-20 04:54:18] [INFO] 生成コンテンツを保存しました: generated/2026/12/20261220_045418
+[2026-12-20 04:54:18] [INFO] 記事履歴を保存しました。
+[2026-12-20 04:54:19] [INFO] 記事完成通知をLINEへ送信しました。
+[2026-12-20 04:54:20] [INFO] 生成コンテンツをメールへ送信しました。
