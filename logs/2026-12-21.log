@@ -1,0 +1,63 @@
+[2026-12-21 05:09:27] [INFO] 対象サービス: ['chatgpt', 'gemini', 'claude', 'perplexity', 'gemini_notebook']
+[2026-12-21 05:09:28] [INFO] DB更新対象: ['perplexity']
+[2026-12-21 05:09:28] [INFO] バックグラウンド更新対象: canva
+[2026-12-21 05:09:28] [INFO] perplexity の最新情報を取得します
+[2026-12-21 05:09:28] [WARNING] 公式ページ取得失敗: Perplexity Changelog / https://www.perplexity.ai/changelog / 403 Client Error: Forbidden for url: https://www.perplexity.ai/changelog
+[2026-12-21 05:09:28] [WARNING] 公式ページ取得失敗: Perplexity Plans and Pricing / https://www.perplexity.ai/ja/hub/pricing / 403 Client Error: Forbidden for url: https://www.perplexity.ai/ja/hub/pricing
+[2026-12-21 05:09:28] [ERROR] perplexity の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Perplexity
+[2026-12-21 05:09:28] [INFO] 対象サービスのAI知識DB更新が完了しました。
+[2026-12-21 05:09:28] [INFO] 記事で使用するAI知識DBはすべて安全利用期限内です。
+[2026-12-21 05:09:28] [INFO] canva の最新情報を取得します
+[2026-12-21 05:09:28] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/?category=product / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/?category=product
+[2026-12-21 05:09:28] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/ja_jp/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/ja_jp/newsroom/news/
+[2026-12-21 05:09:29] [WARNING] 公式ページ取得失敗: Canva Product Newsroom / https://www.canva.com/newsroom/news/ / 403 Client Error: Forbidden for url: https://www.canva.com/newsroom/news/
+[2026-12-21 05:09:29] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Product Newsroom
+[2026-12-21 05:09:29] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/ / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/
+[2026-12-21 05:09:29] [WARNING] 公式ページ取得失敗: Canva Pricing / https://www.canva.com/pricing/?region=japan / 403 Client Error: Forbidden for url: https://www.canva.com/pricing/?region=japan
+[2026-12-21 05:09:29] [WARNING] 公式ページの代替URLも含め取得できませんでした: Canva Pricing
+[2026-12-21 05:09:29] [ERROR] canva の公式情報取得に失敗しました: 公式情報を1件も取得できませんでした: Canva
+[2026-12-21 05:09:29] [INFO] バックグラウンドAI知識DB更新が完了しました。
+[2026-12-21 05:09:29] [INFO] [Token計測] operation=article_generation model=gemini-3.5-flash-lite input_tokens=74987
+[2026-12-21 05:09:36] [INFO] [Token実測] operation=article_generation model=gemini-3.5-flash-lite prompt_tokens=74987
+[2026-12-21 05:09:37] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=61959
+[2026-12-21 05:09:40] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=61959
+[2026-12-21 05:09:40] [INFO] 記事スコア：85
+SCORE: 85
+SEO: 85
+DUPLICATE: OK
+LATEST: OK
+
+改善点
+
+【必須】
+なし
+
+【推奨】
+・NotebookLMの名称について、知識DB上は「Gemini Notebook」にリブランドされているため、記事内でも「Gemini Notebook（旧NotebookLM）」などの補足を加えると、より最新情報に即したものになります。
+・無料版における1日のメッセージ制限やファイル制限に軽く触れることで、初心者がエラーに直面した際の安心材料になります。
+[2026-12-21 05:09:40] [INFO] 品質スコア：85
+[2026-12-21 05:09:40] [INFO] SEOスコア：85
+[2026-12-21 05:09:40] [WARNING] 1回目のリライトを開始します。
+[2026-12-21 05:09:41] [INFO] [Token計測] operation=article_rewrite model=gemini-3.5-flash-lite input_tokens=42213
+[2026-12-21 05:09:44] [INFO] [Token実測] operation=article_rewrite model=gemini-3.5-flash-lite prompt_tokens=42213
+[2026-12-21 05:09:45] [INFO] [Token計測] operation=quality_evaluation model=gemini-3.5-flash-lite input_tokens=61969
+[2026-12-21 05:09:48] [INFO] [Token実測] operation=quality_evaluation model=gemini-3.5-flash-lite prompt_tokens=61969
+[2026-12-21 05:09:48] [INFO] リライト後スコア：92
+SCORE: 92
+SEO: 90
+DUPLICATE: OK
+LATEST: OK
+
+改善点なし
+[2026-12-21 05:09:48] [INFO] 品質スコア：92
+[2026-12-21 05:09:48] [INFO] SEOスコア：90
+[2026-12-21 05:09:48] [INFO] 再評価で追加の改善指示がなく、重複・最新情報にも問題がないためリライトを終了します。
+[2026-12-21 05:09:48] [INFO] 記事生成成功のため、テーマ×切り口を履歴へ登録しました。
+[2026-12-21 05:09:48] [INFO] [Token計測] operation=sns_generation model=gemini-3.5-flash-lite input_tokens=2493
+[2026-12-21 05:09:53] [INFO] [Token実測] operation=sns_generation model=gemini-3.5-flash-lite prompt_tokens=2493
+[2026-12-21 05:09:53] [INFO] [Token計測] operation=video_generation model=gemini-3.5-flash-lite input_tokens=1805
+[2026-12-21 05:09:55] [INFO] [Token実測] operation=video_generation model=gemini-3.5-flash-lite prompt_tokens=1805
+[2026-12-21 05:09:55] [INFO] 生成コンテンツを保存しました: generated/2026/12/20261221_050955
+[2026-12-21 05:09:55] [INFO] 記事履歴を保存しました。
+[2026-12-21 05:09:57] [INFO] 記事完成通知をLINEへ送信しました。
+[2026-12-21 05:09:58] [INFO] 生成コンテンツをメールへ送信しました。
