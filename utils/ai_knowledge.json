@@ -2,12 +2,17 @@
     "services": {
         "chatgpt": {
             "name": "ChatGPT",
-            "updated_at": "2026-12-16",
+            "updated_at": "2026-12-23",
             "sources": [
                 {
                     "name": "ChatGPT Release Notes",
                     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-                    "verified_at": "2026-12-16"
+                    "verified_at": "2026-12-23"
+                },
+                {
+                    "name": "OpenAI API Platform",
+                    "url": "https://openai.com/api/",
+                    "verified_at": "2026-12-23"
                 }
             ],
             "models": [
@@ -1687,9 +1692,9 @@
                     "name": "GPT-6 Luna",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-08",
-                    "last_updated": "2026-11-18",
-                    "description": "FreeおよびGoプランのユーザーに提供される低コストのティアです。コストに敏感な、大量のワークロードに適しています。",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
                     "modalities": [
                         "text"
                     ],
@@ -2319,12 +2324,11 @@
                     "name": "GPT-6.1 Terra",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-26",
-                    "last_updated": "2026-11-18",
-                    "description": "記述、視覚理解、コンピューター使用のための高速で効率的な選択肢です。APIおよびChatGPT Work/Codexで利用可能です。標準のChatタブでは選択できません。",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
                     "modalities": [
-                        "text",
-                        "image"
+                        "text"
                     ],
                     "api_available": true,
                     "missing_count": 0
@@ -2623,12 +2627,11 @@
                     "name": "GPT-6.2 Sol",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-11-17",
-                    "last_updated": "2026-11-18",
-                    "description": "日常業務、コーディング、記述、複数のソースにわたる作業に適したモデルです。Astraよりもトークンあたりのコストが低いです。APIおよびChatGPT Work/Codexで利用可能です。",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "",
                     "modalities": [
-                        "text",
-                        "image"
+                        "text"
                     ],
                     "api_available": true,
                     "missing_count": 0
@@ -2639,8 +2642,8 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-12-11",
-                    "description": "Brings improvements to coding, visual design, and analysis. Supports analyzing uploaded videos and audio.",
+                    "last_updated": null,
+                    "description": "Brings improvements to coding, visual design, and analysis. Supports video and audio understanding.",
                     "modalities": [
                         "text",
                         "code",
@@ -2648,22 +2651,20 @@
                         "audio",
                         "video"
                     ],
-                    "api_available": null,
+                    "api_available": true,
                     "missing_count": 0
                 }
             ],
             "plans": [
                 {
                     "id": "free",
-                    "name": "ChatGPT Free",
-                    "aliases": [
-                        "Free and Go"
-                    ],
+                    "name": "Free",
+                    "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-08",
-                    "last_updated": "2026-11-18",
-                    "billing": "Free",
-                    "description": "GPT-6 Lunaモデルを利用した無制限のテキストチャットを提供しますが、1日あたりのメッセージ制限があります。",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
                     "pricing": [],
                     "missing_count": 0
                 },
@@ -2673,36 +2674,22 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-10-07",
-                    "billing": "monthly",
-                    "description": "More messages with tools, more uploads, more image creation, more voice chats, and longer memory than the Free plan. May include ads. Uses GPT-6 Luna.",
-                    "pricing": [
-                        {
-                            "name": "Monthly subscription",
-                            "unit": "month",
-                            "price": "8",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "plus",
-                    "name": "ChatGPT Plus",
+                    "name": "Plus",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-10-07",
-                    "last_updated": "2026-11-18",
-                    "billing": "Monthly",
-                    "description": "月額20ドルで、より高い利用制限と追加機能を提供します。GPT-6 Solモデルを利用します。",
-                    "pricing": [
-                        {
-                            "name": "Subscription",
-                            "unit": "month",
-                            "price": "20",
-                            "currency": "USD"
-                        }
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
                     "missing_count": 0
                 },
                 {
@@ -2745,25 +2732,25 @@
                 },
                 {
                     "id": "business",
-                    "name": "ChatGPT Business",
+                    "name": "Business",
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-11-18",
-                    "billing": "Varies",
-                    "description": "GPT-6 SolやGPT-6 Astraなどのモデルが利用可能です。管理者設定に依存します。",
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
                     "pricing": [],
                     "missing_count": 0
                 },
                 {
                     "id": "enterprise",
-                    "name": "ChatGPT Enterprise",
+                    "name": "Enterprise",
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-11-18",
-                    "billing": "Varies",
-                    "description": "GPT-6 SolやGPT-6 Astraなどのモデルが利用可能です。管理者設定に依存します。",
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
                     "pricing": [],
                     "missing_count": 0
                 },
@@ -2812,21 +2799,14 @@
                 },
                 {
                     "id": "pro",
-                    "name": "ChatGPT Pro",
+                    "name": "Pro",
                     "aliases": [],
                     "status": "available",
-                    "effective_date": "2026-09-01",
-                    "last_updated": "2026-11-24",
-                    "billing": "Monthly",
-                    "description": "月額100ドルで、高度な推論とGPT-6 Astraモデルを利用できます。",
-                    "pricing": [
-                        {
-                            "name": "Subscription",
-                            "unit": "month",
-                            "price": "100",
-                            "currency": "USD"
-                        }
-                    ],
+                    "effective_date": null,
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
                     "missing_count": 0
                 },
                 {
@@ -2835,18 +2815,11 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-11-19",
-                    "billing": "custom_annual_invoicing",
-                    "description": "Custom-priced plan for educational institutions, helping deploy AI safely and effectively.",
-                    "pricing": [
-                        {
-                            "name": "Custom pricing",
-                            "unit": "annual",
-                            "price": "custom",
-                            "currency": "USD"
-                        }
-                    ],
-                    "missing_count": 1
+                    "last_updated": null,
+                    "billing": "",
+                    "description": "",
+                    "pricing": [],
+                    "missing_count": 0
                 },
                 {
                     "id": "free-plan",
@@ -7472,9 +7445,9 @@
                     "aliases": [],
                     "status": "available",
                     "effective_date": null,
-                    "last_updated": "2026-12-14",
-                    "description": "Ask ChatGPT to show you how to do something on your Mac or do it for you.",
-                    "category": "Desktop",
+                    "last_updated": null,
+                    "description": "Ask ChatGPT to show you how to do something on your Mac or do it for you by seeing your screen and interacting with apps.",
+                    "category": "Productivity",
                     "missing_count": 0
                 },
                 {
@@ -7530,6 +7503,61 @@
                     "last_updated": "2026-12-09",
                     "description": "Connect lab results from Labcorp and Quest Diagnostics to Health in ChatGPT and find healthcare/lab appointments.",
                     "category": "Health",
+                    "missing_count": 0
+                },
+                {
+                    "id": "dot-meeting-transcription",
+                    "name": "Meeting Transcription and Action Items (Your dot)",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Transcribes meetings using your computer's audio and helps with action items.",
+                    "category": "Productivity",
+                    "missing_count": 0
+                },
+                {
+                    "id": "live-1.2-voice",
+                    "name": "Live 1.2 in ChatGPT Voice",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Powers audio-only conversations and audio in Work, supporting camera or screen sharing on Plus and Pro.",
+                    "category": "Voice",
+                    "missing_count": 0
+                },
+                {
+                    "id": "apple-watch-app",
+                    "name": "ChatGPT on Apple Watch",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "See messages from your dot, type/dictate replies, or start in-app voice calls on Apple Watch.",
+                    "category": "Mobile",
+                    "missing_count": 0
+                },
+                {
+                    "id": "iphone-integrations",
+                    "name": "Use Reminders, Contacts, Home and Alarms on iPhone",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Ask ChatGPT to look up contacts, create reminders, turn off living room lights, or set alarms.",
+                    "category": "Integration",
+                    "missing_count": 0
+                },
+                {
+                    "id": "dot-email",
+                    "name": "Email your dot",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": null,
+                    "last_updated": null,
+                    "description": "Claim an email address for your dot to send tasks, forward attachments, or CC your dot on conversations.",
+                    "category": "Productivity",
                     "missing_count": 0
                 }
             ],
@@ -9219,6 +9247,15 @@
                     "description": "Advanced and Standard Voice have been retired; ChatGPT Voice now uses GPT-Live by default.",
                     "category": "Retirement",
                     "missing_count": 0
+                },
+                {
+                    "id": "intel-mac-support-end",
+                    "name": "End of Support for Intel-based Macs",
+                    "status": "available",
+                    "last_updated": null,
+                    "description": "OpenAI will end official support for the ChatGPT desktop app, Codex CLI, and Codex IDE extension on Intel-based Macs on January 15, 2027.",
+                    "category": "Platform",
+                    "missing_count": 0
                 }
             ],
             "notes": [
@@ -10355,9 +10392,18 @@
                     "description": "In eligible ChatGPT Enterprise and Edu workspaces, models like GPT-6 Astra (and GPT-6.2 Astra/Sol for Work and Codex desktop preview) are off by default at launch. Workspace owners can enable them for",
                     "last_updated": "2026-11-19",
                     "missing_count": 1
+                },
+                {
+                    "id": "read-aloud-legacy-retirement",
+                    "title": "Retirement of Read Aloud Legacy model",
+                    "category": "Update",
+                    "status": "available",
+                    "description": "The Legacy Read Aloud model will be retired on January 5, 2027, automatically switching users to the new model.",
+                    "last_updated": null,
+                    "missing_count": 0
                 }
             ],
-            "last_verified": "2026-12-16",
+            "last_verified": "2026-12-23",
             "status": "available",
             "update_failed": false,
             "api_pricing": [
@@ -10456,12 +10502,12 @@
         },
         "gemini": {
             "name": "Gemini",
-            "updated_at": "2026-12-16",
+            "updated_at": "2026-12-23",
             "sources": [
                 {
                     "name": "Gemini Apps Release Notes",
                     "url": "https://gemini.google/release-notes/",
-                    "verified_at": "2026-12-16"
+                    "verified_at": "2026-12-23"
                 }
             ],
             "models": [
@@ -19950,7 +19996,7 @@
                     "effective_date": "2026-12-15",
                     "last_updated": "2026-12-15",
                     "description": "Offload tedious, multi-step desktop chores in its own virtual display across local files, desktop apps, and the web in the Gemini app for Mac.",
-                    "category": "Desktop App",
+                    "category": "Desktop Integration",
                     "missing_count": 0
                 },
                 {
@@ -19960,8 +20006,8 @@
                     "status": "available",
                     "effective_date": "2026-12-15",
                     "last_updated": "2026-12-15",
-                    "description": "Connects directly to Apple Mail, Notes, Reminders, Calendar, and Messages to turn rough notes into plans and draft replies.",
-                    "category": "Desktop App",
+                    "description": "Connects directly to Apple Mail, Notes, Reminders, Calendar, and Messages in the Gemini app for Mac.",
+                    "category": "Integration",
                     "missing_count": 0
                 },
                 {
@@ -19982,8 +20028,8 @@
                     "status": "available",
                     "effective_date": "2026-12-15",
                     "last_updated": "2026-12-15",
-                    "description": "Includes Mini chat (Alt+G), Window sharing, and Connected local folders in Task mode on Windows.",
-                    "category": "Desktop App",
+                    "description": "Mini chat (Alt+G), Window sharing, and Connected local folders in Task mode for the Gemini app for Windows.",
+                    "category": "Desktop Integration",
                     "missing_count": 0
                 },
                 {
@@ -19993,19 +20039,19 @@
                     "status": "available",
                     "effective_date": "2026-12-14",
                     "last_updated": "2026-12-14",
-                    "description": "Personal, proactive, and powerful agent in one continuous conversation, working with Gmail and Calendar.",
+                    "description": "Personal, proactive, and powerful agent in one continuous conversation with Gmail and Calendar integration.",
                     "category": "Agent",
                     "missing_count": 0
                 },
                 {
                     "id": "gemini-live-next-gen",
-                    "name": "Gemini Live (Next Generation)",
+                    "name": "Next generation of Gemini Live",
                     "aliases": [],
                     "status": "available",
                     "effective_date": "2026-12-14",
                     "last_updated": "2026-12-14",
-                    "description": "Hand off a few to-dos at once while keeping talking, pointing the camera, or sharing the screen.",
-                    "category": "Voice / Live",
+                    "description": "Hand off to-dos, keep talking while Gemini works, point camera or share screen.",
+                    "category": "Voice",
                     "missing_count": 0
                 },
                 {
@@ -20015,8 +20061,8 @@
                     "status": "available",
                     "effective_date": "2026-11-17",
                     "last_updated": "2026-11-17",
-                    "description": "Works on your behalf in the background to tackle multi-step projects and recurring routines.",
-                    "category": "Tasks",
+                    "description": "Background execution of multi-step projects and recurring routines.",
+                    "category": "Productivity",
                     "missing_count": 0
                 },
                 {
@@ -20026,8 +20072,19 @@
                     "status": "available",
                     "effective_date": "2026-11-17",
                     "last_updated": "2026-11-17",
-                    "description": "Watch for restocks and price drops, reorder everyday household staples, and complete purchases under direction using Google Pay.",
-                    "category": "Tasks / Payment",
+                    "description": "Complete purchases under direction with Google Pay within budget caps.",
+                    "category": "Payment",
+                    "missing_count": 0
+                },
+                {
+                    "id": "file-creation-side-by-side-mac",
+                    "name": "Create ready-to-use files and work side by side in the Gemini app for Mac",
+                    "aliases": [],
+                    "status": "available",
+                    "effective_date": "2026-12-15",
+                    "last_updated": "2026-12-15",
+                    "description": "Create docs, decks, spreadsheets, PDFs, and interactive web apps with a persistent tabbed workspace beside conversation.",
+                    "category": "Productivity",
                     "missing_count": 0
                 }
             ],
@@ -22573,7 +22630,7 @@
                     "missing_count": 0
                 }
             ],
-            "last_verified": "2026-12-16",
+            "last_verified": "2026-12-23",
             "status": "available",
             "update_failed": false
         },
